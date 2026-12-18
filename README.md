@@ -1,4 +1,4 @@
-# IFRC ontology PoC (Fabric IQ)
+# IFRC ontology PoC on Microsoft Fabric (Fabric IQ)
 
 A proof of concept showing what a Fabric IQ **ontology** adds on top of a lakehouse and a semantic
 model. All names and numbers are fictional: *Northbridge Bank* files the IFRC **Category B
@@ -13,25 +13,26 @@ under and why.
 The semantic model answers *how much* (Total Exposure = 215); the ontology answers *what and why*
 (which mapping, which condition, which rule). The data agent combines both.
 
-## What gets built
+This repository contains the PoC's Fabric items, one folder per item. Everything runs inside Fabric:
+you import the notebooks and run one setup notebook, which builds the rest.
 
-Everything lives at the top level of workspace **`ifrc-ontology-poc-1`**.
+## Contents
 
-| Item | Type | Built by | Purpose |
-|---|---|---|---|
-| `lh_ifrc` | Lakehouse (schemas enabled) | deploy script | `vocab` schema (meaning) and `gold` schema (numbers) |
-| `nb_ifrc_00_setup` | Notebook | deploy script | Runs every step below in order, optionally after a reset |
-| `nb_ifrc_01_vocabulary` | Notebook | | Writes `vocab`: vocabularies, internal types, IFRC categories, mappings |
-| `nb_ifrc_02_gold_star` | Notebook | | Writes `gold`: the return as a star; category and mapping dims derived from `vocab` |
-| `nb_ifrc_03_validate` | Notebook | | Checks every return line is explained by one approved, condition-matching mapping; conformed keys; total 215 |
-| `nb_ifrc_04_semantic_model` | Notebook | | Creates/updates `sm_ifrc`, refreshes it and tests DAX |
-| `nb_ifrc_05_ontology` | Notebook | | Creates/updates `on_ifrc` (entities, relationships, bindings, 7 business rules) |
-| `nb_ifrc_07_data_agents` | Notebook | | Creates/updates and publishes `da_ifrc` |
-| `nb_ifrc_08_publish_vocab` | Notebook | vocab app | Publishes vocabulary changes made in the app (see below) |
-| `sm_ifrc` | Semantic model | nb 04 | Direct Lake over `gold`; measures in a separate `_Measures` table |
-| `on_ifrc` | Ontology | nb 05 | Binds `vocab` + `gold` and turns shared keys into named relationships |
-| `da_ifrc` | Data agent | nb 07 | Sources: `on_ifrc` + `sm_ifrc` |
-| `ifrc-vocab-app` | Fabric App (Rayfin) | `vocab-app/` | Vocabulary steward UI: view, edit and publish mappings |
+| Folder | Fabric item | Purpose |
+|---|---|---|
+| `lh_ifrc.Lakehouse` | Lakehouse (schemas enabled) | `vocab` schema (meaning) and `gold` schema (numbers). Git holds only the item; the tables are built by the notebooks |
+| `nb_ifrc_00_setup.Notebook` | Notebook | **Entry point.** Runs 01 → 07 in order, optionally after a reset |
+| `nb_ifrc_01_vocabulary.Notebook` | Notebook | Writes `vocab`: vocabularies, internal types, IFRC categories, mappings |
+| `nb_ifrc_02_gold_star.Notebook` | Notebook | Writes `gold`: the return as a star; category and mapping dims derived from `vocab` |
+| `nb_ifrc_03_validate.Notebook` | Notebook | Checks every return line is explained by one approved, condition-matching mapping; conformed keys; total 215 |
+| `nb_ifrc_04_semantic_model.Notebook` | Notebook | Generates TMDL from the live `gold` tables, creates/updates `sm_ifrc`, refreshes it and tests DAX |
+| `nb_ifrc_05_ontology.Notebook` | Notebook | Generates and creates/updates `on_ifrc` (entities, relationships, bindings, 7 business rules) |
+| `nb_ifrc_07_data_agents.Notebook` | Notebook | Creates/updates and publishes `da_ifrc` |
+| `nb_ifrc_08_publish_vocab.Notebook` | Notebook | Publishes vocabulary changes made in the vocab app |
+| `sm_ifrc.SemanticModel` | Semantic model | Direct Lake over `gold`; measures in a separate `_Measures` table |
+| `on_ifrc.Ontology` | Ontology | Binds `vocab` + `gold`; entities, relationships and rules as TMDL |
+| `da_ifrc.DataAgent` | Data agent | Sources: `on_ifrc` + `sm_ifrc` |
+| `ifrc-vocab-app.AppBackend` | Fabric App (Rayfin) | Vocabulary steward UI: view, edit and publish mappings (built packages only) |
 
 ```
 lh_ifrc
@@ -39,9 +40,9 @@ lh_ifrc
 └── gold    fact_return_line, dim_counterparty, dim_ifrc_category,
             dim_mapping, dim_submission, dim_date                            ← nb 02
 
-sm_ifrc   Direct Lake model over gold          "how much?"
-on_ifrc   ontology over vocab + gold           "what and why?"  (graph)
-da_ifrc   data agent over on_ifrc + sm_ifrc    natural-language Q&A
+sm_ifrc   Direct Lake model over gold          "how much?"            ← nb 04
+on_ifrc   ontology over vocab + gold           "what and why?" graph  ← nb 05
+da_ifrc   data agent over on_ifrc + sm_ifrc    natural-language Q&A   ← nb 07
 ```
 
 The two schemas share conformed keys (`category_key`, `mapping_key`, `internal_type_id`). The
@@ -52,42 +53,65 @@ the data only: ontologies can't yet bind a self-relationship to data.
 
 ## Prerequisites
 
-- A Fabric capacity (the PoC uses F8 `aminfabric0`) that is **running**, and a workspace on it where
-  you are Admin or Member. Fabric IQ ontology and data agents must be enabled for the tenant.
-- Python 3.10+ and the Azure CLI, signed in to the tenant: `az login --tenant <tenant-id>`.
-- Node.js 20+ for the vocab app (only if you redeploy it).
+- A Fabric capacity (F2 or larger) that is **running**, and a workspace on it where you are Admin or Member.
+- Tenant settings enabled: Fabric IQ **ontology** (preview) and **data agents** (Copilot and Azure OpenAI).
 
-## Run it
+## Set up in your own workspace
 
-### 1. Deploy the lakehouse and notebooks (local)
+### 1. Download this repository
+
+**Code → Download ZIP** on GitHub (or `git clone https://github.com/modamin/ifrc-fabric-poc.git`)
+and extract it.
+
+### 2. Create the lakehouse
+
+In your workspace, select **New item → Lakehouse**, name it **`lh_ifrc`** and tick
+**Lakehouse schemas**. Schemas are required: the notebooks write to the `vocab` and `gold` schemas
+(they create them; no tables need to exist).
+
+### 3. Import the notebooks
+
+Each `nb_ifrc_*.Notebook` folder holds one Fabric notebook as `notebook-content.py`. Fabric names an
+imported notebook after its file, and `nb_ifrc_00_setup` runs the others **by name**, so first copy
+each file out under its folder's name:
+
+| From | To |
+|---|---|
+| `nb_ifrc_00_setup.Notebook/notebook-content.py` | `nb_ifrc_00_setup.py` |
+| `nb_ifrc_01_vocabulary.Notebook/notebook-content.py` | `nb_ifrc_01_vocabulary.py` |
+| … one per `nb_ifrc_*.Notebook` folder (8 in total) | … |
+
+In PowerShell, from the extracted folder:
 
 ```powershell
-cd C:\code\ifrc-ontology-poc\q1q2
-python deploy_q1q2.py --config deployment.ifrc-ontology-poc-1.json deploy
+New-Item -ItemType Directory import -Force | Out-Null
+Get-ChildItem -Directory nb_ifrc_*.Notebook | ForEach-Object {
+  Copy-Item "$($_.FullName)\notebook-content.py" "import\$($_.Name -replace '\.Notebook$','').py" }
 ```
 
-Idempotent: it creates the lakehouse if needed and creates or updates every notebook from
-`notebooks/nb_q1q2_*.py`. Item IDs are recorded in the config file.
+or in bash:
 
-To target another workspace, create a new config:
-
-```powershell
-python deploy_q1q2.py --config deployment.<name>.json --workspace <workspace-id> --rename deploy
+```bash
+mkdir -p import && for d in nb_ifrc_*.Notebook; do cp "$d/notebook-content.py" "import/${d%.Notebook}.py"; done
 ```
 
-(`--rename` drops `q1q2` from item names and keeps items at the workspace top level; it is saved in
-the config.)
+Then in the workspace select **Import → Notebook → From this computer** and upload all eight `.py`
+files from `import/`.
 
-### 2. Build everything
+### 4. Attach the lakehouse to every notebook
 
-Either open **`nb_ifrc_00_setup`** in Fabric and select **Run all**, or start it from your machine:
+The notebooks were exported with the original workspace's lakehouse attached. Open each of the eight
+notebooks and, in the **Explorer** pane, remove the missing lakehouse and add **`lh_ifrc`**
+(*Add data items → Existing lakehouse*) so it is the default lakehouse. The notebooks find the
+lakehouse, workspace and SQL endpoint from this default, so no IDs need editing.
 
-```powershell
-python deploy_q1q2.py --config deployment.ifrc-ontology-poc-1.json run --only 00
-python deploy_q1q2.py --config deployment.ifrc-ontology-poc-1.json run --only 00 --param reset=data
-```
+### 5. Run the setup notebook
 
-It runs 01 → 02 → 03 → 04 → 05 → 07 (about 10–15 minutes). The `reset` parameter:
+Open **`nb_ifrc_00_setup`** and select **Run all**. It runs 01 → 02 → 03 → 04 → 05 → 07
+(about 10–15 minutes on an F8) and creates the semantic model `sm_ifrc`, the ontology `on_ifrc` and
+the data agent `da_ifrc`. You don't import those three items; the notebooks build them.
+
+The `reset` parameter (parameters cell) controls reruns:
 
 | `reset` | Effect |
 |---|---|
@@ -95,14 +119,13 @@ It runs 01 → 02 → 03 → 04 → 05 → 07 (about 10–15 minutes). The `rese
 | `data` | First drops every table in `vocab` and `gold`, then reloads the seed vocabulary. **Discards vocabulary changes published from the app.** |
 | `all` | `data`, plus deletes `da_ifrc`, `on_ifrc` and `sm_ifrc` so they are recreated from scratch. |
 
-To rerun one step: `python deploy_q1q2.py --config deployment.ifrc-ontology-poc-1.json run --only 05`.
+Any single step can also be rerun on its own.
+### 6. Initialise the ontology graph
 
-### 3. Initialise the ontology graph (first build and after `reset=all`)
+Open `on_ifrc` and select **Manage graph** once (first build, and after `reset=all`). Until then,
+graph refreshes end as *Cancelled*. Later refreshes from notebook 08 work without this step.
 
-Open `on_ifrc` in the portal and select **Manage graph** once. Until then, graph refreshes end as
-*Cancelled*. Later refreshes (from nb 08) work without this step.
-
-### 4. Ask the data agent
+### 7. Ask the data agent
 
 Open `da_ifrc` and ask, for example:
 
@@ -110,10 +133,14 @@ Open `da_ifrc` and ask, for example:
 - *Counterparty 8802 could map to two IFRC categories. Which applies and why?*
 - *What is the total exposure by IFRC category?*
 
-### 5. (Optional) Manage the vocabulary in the app
+### 8. Pause the capacity
 
-`ifrc-vocab-app` shows the vocabulary currently published in `lh_ifrc`. A steward can add, edit
-and remove mappings (and propose new ones), then select **Publish**. Publishing starts
+Pause the capacity when you are done.
+
+## The vocab steward app (optional)
+
+`ifrc-vocab-app` shows the vocabulary currently published in `lh_ifrc`. A steward can add, edit and
+remove mappings (and propose new ones), then select **Publish**. Publishing starts
 `nb_ifrc_08_publish_vocab`, which:
 
 1. validates the payload (approved mappings only, every reference resolves);
@@ -122,28 +149,21 @@ and remove mappings (and propose new ones), then select **Publish**. Publishing 
 4. appends an audit row to `vocab.publish_log`;
 5. refreshes `sm_ifrc` and the `on_ifrc` graph, so the agent answers with the new mappings.
 
-Running nb 08 by hand does nothing ("Nothing to publish"); it needs the app's payload.
+Running notebook 08 by hand does nothing ("Nothing to publish"); it needs the app's payload.
 
-To redeploy the app (Rayfin):
-
-```powershell
-cd C:\code\ifrc-ontology-poc\vocab-app
-npm install
-npm run rayfin:up        # active deployment: ifrc-ontology-poc-1 (see rayfin/.deployments.json)
-```
-
-The workspace, lakehouse and nb 08 IDs are set at the top of
-`packages/functions/src/function_app.ts`; update them when deploying to a different workspace.
-
-### 6. Clean up
-
-Pause the capacity when you are done.
+> **Limitation:** the app folder contains only built packages (`frontend/static-app.zip`,
+> `functions/functions-app.zip`), and they reference the **original** workspace: the publish
+> function has its workspace, lakehouse and notebook 08 IDs compiled in, and the
+> `publishedvocab` connector (`rayfin.yml`, `connectors/`) points at the original lakehouse SQL
+> endpoint. Synced into another workspace, the app loads but reads and publishes to the original
+> one. To use it elsewhere, redeploy it from its Rayfin source project with those IDs updated.
+> The rest of the PoC does not depend on the app.
 
 ## Business rules
 
-Notebook 05 saves seven natural-language rules on the ontology, linked to the entities, properties
-and relationships they depend on. The agent reads them; Fabric doesn't execute them. The data says
-*what* maps where; the rules say *how to read it*.
+Notebook 05 saves seven natural-language rules on the ontology (`on_ifrc.Ontology/rules/`), linked
+to the entities, properties and relationships they depend on. The agent reads them; Fabric doesn't
+execute them. The data says *what* maps where; the rules say *how to read it*.
 
 | Rule | Category | Supports |
 |---|---|---|
@@ -167,22 +187,22 @@ and relationships they depend on. The agent reads them; Fabric doesn't execute t
 
 Totals: B1 125, B2 50, B5 40, Category B 215 (CAD millions).
 
-## Repository layout (this folder)
+## How the items relate to the notebooks
 
-| Path | Contents |
-|---|---|
-| `notebooks/nb_q1q2_*.py` | Notebook sources (percent format). Deployed as `nb_ifrc_*`; `q1q2` in names and content is stripped at deploy time |
-| `deploy_q1q2.py` | Local deploy/run CLI (Azure CLI token, Fabric REST); no data logic |
-| `fabric_client.py` | Small Fabric REST helper (paging, long-running operations) |
-| `deployment.ifrc-ontology-poc-1.json` | Item IDs for `ifrc-ontology-poc-1` |
-| `deployment.json` | Item IDs for the original workspace (`q1q2` names, folder `03 - Q1Q2 PoC`) |
-
+- `sm_ifrc`, `on_ifrc` and `da_ifrc` are generated by notebooks 04, 05 and 07. The folders
+  `sm_ifrc.SemanticModel`, `on_ifrc.Ontology` and `da_ifrc.DataAgent` are for reference (TMDL/JSON of
+  the generated definitions); change the notebooks, not those files.
+- Lakehouse tables are not stored here; rerun `nb_ifrc_00_setup` to rebuild them.
+- The folders use the Fabric Git integration format, so a workspace connected to Git can also sync
+  this repository directly; step 4 (attach the lakehouse) still applies.
 ## Troubleshooting
 
 | Symptom | Fix |
 |---|---|
-| Graph refresh ends *Cancelled* | Open `on_ifrc` → **Manage graph** once (step 3) |
-| `run` fails with `System_Cancelled_Session_Statements_Failed` | Open the notebook's run in the Monitor hub to see the failing cell |
-| `401` / `403` from the deploy script | `az login --tenant <tenant-id>`; you need Member or Admin on the workspace |
-| Capacity errors / jobs never start | Resume the capacity |
-| Agent answers with old mappings after a publish | Check the nb 08 run completed; the graph refresh runs at its end |
+| A notebook fails reading `vocab.*` / `gold.*`, or writes to the wrong lakehouse | Set your workspace's `lh_ifrc` as the notebook's default lakehouse (step 4) |
+| Graph refresh ends *Cancelled* | Open `on_ifrc` → **Manage graph** once (step 6) |
+| Setup fails in a child notebook | Open that notebook's run from the setup output or the Monitor hub to see the failing cell |
+| Ontology or data agent missing from the *New item* menu | Enable the Fabric IQ ontology and data agent tenant settings |
+| Jobs never start / capacity errors | Resume the capacity |
+| Agent answers with old mappings after a publish | Check the notebook 08 run completed; the graph refresh runs at its end |
+

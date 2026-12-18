@@ -13,13 +13,15 @@ under and why.
 The semantic model answers *how much* (Total Exposure = 215); the ontology answers *what and why*
 (which mapping, which condition, which rule). The data agent combines both.
 
-This repository contains the PoC's Fabric items, one folder per item. Everything runs inside Fabric:
-you import the notebooks and run one setup notebook, which builds the rest.
+This repository contains the PoC's Fabric items, one folder per item, plus a deploy notebook,
+`deploy_ifrc.ipynb`. Everything runs inside Fabric: import that one notebook into a workspace, run it,
+and it builds the rest.
 
 ## Contents
 
 | Folder | Fabric item | Purpose |
 |---|---|---|
+| `deploy_ifrc.ipynb` | Notebook (Python) | **Deploy.** Creates the lakehouse, imports the notebooks from this repo and runs `nb_ifrc_00_setup` |
 | `lh_ifrc.Lakehouse` | Lakehouse (schemas enabled) | `vocab` schema (meaning) and `gold` schema (numbers). Git holds only the item; the tables are built by the notebooks |
 | `nb_ifrc_00_setup.Notebook` | Notebook | **Entry point.** Runs 01 → 07 in order, optionally after a reset |
 | `nb_ifrc_01_vocabulary.Notebook` | Notebook | Writes `vocab`: vocabularies, internal types, IFRC categories, mappings |
@@ -58,18 +60,50 @@ the data only: ontologies can't yet bind a self-relationship to data.
 
 ## Set up in your own workspace
 
-### 1. Download this repository
+### 1. Run the deploy notebook
+
+1. Download [`deploy_ifrc.ipynb`](deploy_ifrc.ipynb) (open it on GitHub and select **Download raw file**).
+2. In your workspace, select **Import → Notebook → From this computer** and upload it.
+3. Open `deploy_ifrc` and select **Run all**. No lakehouse needs to be attached.
+
+The notebook:
+
+- creates the lakehouse `lh_ifrc` with schemas enabled (or reuses it) and waits for its SQL endpoint;
+- downloads this repository from GitHub and creates or updates the eight `nb_ifrc_*` notebooks,
+  each attached to that lakehouse;
+- runs `nb_ifrc_00_setup` and waits for it to finish (about 10–15 minutes). That builds the `vocab`
+  and `gold` tables, the semantic model `sm_ifrc`, the ontology `on_ifrc` and the data agent `da_ifrc`.
+
+Its parameters cell sets the source repository and branch (`REPO`, `BRANCH`), `LAKEHOUSE_NAME`,
+`OVERWRITE_NOTEBOOKS`, `RUN_SETUP` and `RESET`, which is passed to `nb_ifrc_00_setup`. You can
+follow progress in the **Monitor** hub. Rerunning the deploy notebook is safe: it updates the
+notebooks to the latest version in the repo and reruns setup.
+
+To rerun the build later, run `deploy_ifrc` again or open `nb_ifrc_00_setup` and select **Run all**. Its `reset` parameter (`RESET` in the deploy notebook) controls what is rebuilt:
+
+| `reset` | Effect |
+|---|---|
+| `none` (default) | Reruns every step. All steps are create-or-update, so this is always safe. |
+| `data` | First drops every table in `vocab` and `gold`, then reloads the seed vocabulary. **Discards vocabulary changes published from the app.** |
+| `all` | `data`, plus deletes `da_ifrc`, `on_ifrc` and `sm_ifrc` so they are recreated from scratch. |
+
+Any single step can also be rerun on its own.
+
+<details>
+<summary>Manual setup (without the deploy notebook)</summary>
+
+#### 1. Download this repository
 
 **Code → Download ZIP** on GitHub (or `git clone https://github.com/modamin/ifrc-fabric-poc.git`)
 and extract it.
 
-### 2. Create the lakehouse
+#### 2. Create the lakehouse
 
 In your workspace, select **New item → Lakehouse**, name it **`lh_ifrc`** and tick
 **Lakehouse schemas**. Schemas are required: the notebooks write to the `vocab` and `gold` schemas
 (they create them; no tables need to exist).
 
-### 3. Import the notebooks
+#### 3. Import the notebooks
 
 Each `nb_ifrc_*.Notebook` folder holds one Fabric notebook as `notebook-content.py`. Fabric names an
 imported notebook after its file, and `nb_ifrc_00_setup` runs the others **by name**, so first copy
@@ -98,34 +132,27 @@ mkdir -p import && for d in nb_ifrc_*.Notebook; do cp "$d/notebook-content.py" "
 Then in the workspace select **Import → Notebook → From this computer** and upload all eight `.py`
 files from `import/`.
 
-### 4. Attach the lakehouse to every notebook
+#### 4. Attach the lakehouse to every notebook
 
 The notebooks were exported with the original workspace's lakehouse attached. Open each of the eight
 notebooks and, in the **Explorer** pane, remove the missing lakehouse and add **`lh_ifrc`**
 (*Add data items → Existing lakehouse*) so it is the default lakehouse. The notebooks find the
 lakehouse, workspace and SQL endpoint from this default, so no IDs need editing.
 
-### 5. Run the setup notebook
+#### 5. Run the setup notebook
 
 Open **`nb_ifrc_00_setup`** and select **Run all**. It runs 01 → 02 → 03 → 04 → 05 → 07
 (about 10–15 minutes on an F8) and creates the semantic model `sm_ifrc`, the ontology `on_ifrc` and
 the data agent `da_ifrc`. You don't import those three items; the notebooks build them.
 
-The `reset` parameter (parameters cell) controls reruns:
+</details>
 
-| `reset` | Effect |
-|---|---|
-| `none` (default) | Reruns every step. All steps are create-or-update, so this is always safe. |
-| `data` | First drops every table in `vocab` and `gold`, then reloads the seed vocabulary. **Discards vocabulary changes published from the app.** |
-| `all` | `data`, plus deletes `da_ifrc`, `on_ifrc` and `sm_ifrc` so they are recreated from scratch. |
-
-Any single step can also be rerun on its own.
-### 6. Initialise the ontology graph
+### 2. Initialise the ontology graph
 
 Open `on_ifrc` and select **Manage graph** once (first build, and after `reset=all`). Until then,
 graph refreshes end as *Cancelled*. Later refreshes from notebook 08 work without this step.
 
-### 7. Ask the data agent
+### 3. Ask the data agent
 
 Open `da_ifrc` and ask, for example:
 
@@ -133,7 +160,7 @@ Open `da_ifrc` and ask, for example:
 - *Counterparty 8802 could map to two IFRC categories. Which applies and why?*
 - *What is the total exposure by IFRC category?*
 
-### 8. Pause the capacity
+### 4. Pause the capacity
 
 Pause the capacity when you are done.
 
@@ -194,13 +221,15 @@ Totals: B1 125, B2 50, B5 40, Category B 215 (CAD millions).
   the generated definitions); change the notebooks, not those files.
 - Lakehouse tables are not stored here; rerun `nb_ifrc_00_setup` to rebuild them.
 - The folders use the Fabric Git integration format, so a workspace connected to Git can also sync
-  this repository directly; step 4 (attach the lakehouse) still applies.
+  this repository directly; manual setup step 4 (attach the lakehouse) still applies.
 ## Troubleshooting
 
 | Symptom | Fix |
 |---|---|
-| A notebook fails reading `vocab.*` / `gold.*`, or writes to the wrong lakehouse | Set your workspace's `lh_ifrc` as the notebook's default lakehouse (step 4) |
-| Graph refresh ends *Cancelled* | Open `on_ifrc` → **Manage graph** once (step 6) |
+| A notebook fails reading `vocab.*` / `gold.*`, or writes to the wrong lakehouse | Rerun `deploy_ifrc` (it re-attaches every notebook to `lh_ifrc`), or set `lh_ifrc` as the notebook's default lakehouse by hand |
+| `deploy_ifrc` stops with *exists without schemas* | A lakehouse named `lh_ifrc` was created without schemas. Delete it, or set `LAKEHOUSE_NAME` to a new name |
+| `deploy_ifrc` fails while running setup | Open `nb_ifrc_00_setup` from the **Monitor** hub to see which step failed; fix and run `deploy_ifrc` (or `nb_ifrc_00_setup`) again |
+| Graph refresh ends *Cancelled* | Open `on_ifrc` → **Manage graph** once (step 2) |
 | Setup fails in a child notebook | Open that notebook's run from the setup output or the Monitor hub to see the failing cell |
 | Ontology or data agent missing from the *New item* menu | Enable the Fabric IQ ontology and data agent tenant settings |
 | Jobs never start / capacity errors | Resume the capacity |

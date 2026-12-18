@@ -1,0 +1,61 @@
+table IfrcCategory
+	lineageTag: 95e0708e-d1d2-5ea6-ba0a-fbefbb14757b
+
+	column category_key
+		dataType: int64
+		lineageTag: e088e9ab-4e1c-5891-9333-3aea7b0504de
+		sourceColumn: category_key
+
+	column category_id
+		dataType: string
+		lineageTag: 1cc89a21-0380-5d26-838c-630601c0d7bd
+		sourceColumn: category_id
+
+	column vocab_id
+		dataType: string
+		lineageTag: c32898d9-07ec-5fdb-8a33-1c69ae8bc1ae
+		sourceColumn: vocab_id
+
+	column pref_label
+		dataType: string
+		lineageTag: b88407f3-0150-5cd1-aeb4-8ce06176176d
+		sourceColumn: pref_label
+
+	column definition
+		dataType: string
+		lineageTag: 4effaed5-1824-500b-a688-ed8d706d8712
+		sourceColumn: definition
+
+	column parent_category_key
+		dataType: int64
+		lineageTag: a631b1fc-aba8-5390-9b84-dc5921879259
+		sourceColumn: parent_category_key
+
+	column is_reportable
+		dataType: boolean
+		lineageTag: fcf51fa4-09f8-5b6d-a0f9-e8850310f86e
+		sourceColumn: is_reportable
+
+	partition IfrcCategory = entity
+		mode: directLake
+		source
+			entityName: ifrc_category
+			schemaName: vocab
+			expressionSource: DatabaseQuery
+
+		annotation ONT_WorkspaceId = 00000000-0000-0000-0000-000000000000
+
+		annotation ONT_ItemId = 30f27ce3-9304-b07b-44be-5cef8725c070
+
+		annotation ONT_ItemKind = Lakehouse
+
+		annotation ONT_ItemName = ONT_ALM_ITEM_NAME
+
+		annotation ONT_WorkspaceName = WORKSPACE_NAME_PLACEHOLDER
+
+		annotation ONT_SqlEndpoint = ONT_ALM_SQL_ENDPOINT
+
+		annotation ONT_SqlDatabase = ONT_ALM_SQL_DATABASE-Lakehouse:00000000-0000-0000-0000-000000000000:30f27ce3-9304-b07b-44be-5cef8725c070
+
+		annotation ONT_PinnedAtUtc = 2026-12-18T00:02:17Z
+

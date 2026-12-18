@@ -1,0 +1,78 @@
+/// The governed mapping that placed the return line in its IFRC category.
+table 'Classification Basis'
+	lineageTag: 2cb874ad-af52-5dd7-99e8-7e6700ae073f
+
+	column 'Mapping Key'
+		dataType: int64
+		isHidden
+		lineageTag: 4c060834-0369-5c23-a030-1aa8689c5a61
+		summarizeBy: none
+		sourceColumn: mapping_key
+
+	column 'Mapping ID'
+		dataType: string
+		lineageTag: 95266381-7962-5f3c-8096-7c09322c5384
+		summarizeBy: none
+		sourceColumn: mapping_id
+
+	column 'Source Type ID'
+		dataType: string
+		lineageTag: 409dc09f-fb80-51bd-acaf-b4f6bf0c8c2e
+		summarizeBy: none
+		sourceColumn: source_type_id
+
+	column 'Target Category ID'
+		dataType: string
+		lineageTag: fda68757-3fb2-5154-b486-129d16c5c07e
+		summarizeBy: none
+		sourceColumn: target_category_id
+
+	column 'Match Type'
+		dataType: string
+		lineageTag: f295c468-7d80-5820-ac73-df7bd2ade063
+		summarizeBy: none
+		sourceColumn: match_type
+
+	column 'Condition Field'
+		dataType: string
+		lineageTag: 41b58dbc-fec8-5654-aed8-3bd3b748a1c6
+		summarizeBy: none
+		sourceColumn: condition_field
+
+	column 'Condition Value'
+		dataType: string
+		lineageTag: f8c26c5a-1491-5d85-a5d4-19c5892168dd
+		summarizeBy: none
+		sourceColumn: condition_value
+
+	column Status
+		dataType: string
+		lineageTag: 8da46715-3238-5743-8d37-b1c2a580b97d
+		summarizeBy: none
+		sourceColumn: status
+
+	column 'Approved By'
+		dataType: string
+		lineageTag: 42cbea6c-0279-514d-8ee2-d23a270bce98
+		summarizeBy: none
+		sourceColumn: approved_by
+
+	column 'Approved On'
+		dataType: dateTime
+		lineageTag: 9981877b-1c57-5948-93f9-ef9303e60867
+		summarizeBy: none
+		sourceColumn: approved_on
+
+	column Rationale
+		dataType: string
+		lineageTag: 8fce80a0-9453-5d2e-b8b8-efa27c419513
+		summarizeBy: none
+		sourceColumn: rationale
+
+	partition 'Classification Basis' = entity
+		mode: directLake
+		source
+			entityName: dim_mapping
+			schemaName: gold
+			expressionSource: DatabaseQuery
+

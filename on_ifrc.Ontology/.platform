@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Ontology",
+    "displayName": "on_ifrc",
+    "description": "IFRC PoC: links the controlled vocabulary (vocab) to the gold return (gold)."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "245ff012-4570-bf46-44cd-e1d5f031a6e8"
+  }
+}

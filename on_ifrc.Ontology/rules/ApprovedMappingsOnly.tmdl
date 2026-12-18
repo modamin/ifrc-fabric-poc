@@ -1,0 +1,19 @@
+rule ApprovedMappingsOnly
+	statement: A counterparty's IFRC category may only be justified by a Mapping whose status is approved. Mappings with any other status must be ignored.
+	lineageTag: 3ef48875-cf32-5a22-88d8-c933e48df13b
+
+	ruleReferencedEntity Mapping
+		propertyScope: specific
+
+		ruleReferencedProperty status
+
+		ruleReferencedProperty approved_by
+
+		ruleReferencedProperty approved_on
+
+	ruleReferencedEntity ReturnLine
+
+	ruleReferencedRelationship basedOn
+
+	annotation category = governance
+

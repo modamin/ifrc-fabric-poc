@@ -1,0 +1,59 @@
+/// A filed IFRC return submission.
+entity Submission
+	lineageTag: 91db8830-e32e-50d1-a858-ebd34691de1a
+	backingTable: Submission
+	keyProperty: submission_key
+
+	property submission_key
+		dataType: int64
+		lineageTag: 8fdcd0b3-4c71-54bf-880c-7b5027cf1d8c
+
+		backingConfiguration
+			valueColumn: Submission.submission_key
+
+	property submission_id
+		dataType: string
+		lineageTag: a5102ed9-27e7-57ea-91bc-4d2016ed84bb
+
+		backingConfiguration
+			valueColumn: Submission.submission_id
+
+	property return_code
+		dataType: string
+		lineageTag: e5e54732-f541-54a7-a72d-0bf2fb7c0856
+
+		backingConfiguration
+			valueColumn: Submission.return_code
+
+	property reporting_entity
+		dataType: string
+		lineageTag: bcd73892-d647-5b0b-9d90-6f6076c41659
+
+		backingConfiguration
+			valueColumn: Submission.reporting_entity
+
+	property status
+		dataType: string
+		lineageTag: db121c5d-a6c4-5737-90c7-d909208cdc02
+
+		backingConfiguration
+			valueColumn: Submission.status
+
+	property submitted_date
+		dataType: dateTime
+		lineageTag: b974708f-cf88-5d14-b8b9-76fbde57626c
+
+		backingConfiguration
+			valueColumn: Submission.submitted_date
+
+	property prepared_by
+		dataType: string
+		lineageTag: 573e2d4c-82de-5e69-a9c8-bcbf2bd380a4
+
+		backingConfiguration
+			valueColumn: Submission.prepared_by
+
+	synonym submission
+
+	synonym filing
+

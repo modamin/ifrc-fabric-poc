@@ -1,0 +1,54 @@
+/// The return submission the line was filed in.
+table Submission
+	lineageTag: 5f738940-34f1-53b4-9c32-41819a4c72bb
+
+	column 'Submission Key'
+		dataType: int64
+		isHidden
+		lineageTag: c6cb38e1-6cf5-5263-846f-bd327a27c716
+		summarizeBy: none
+		sourceColumn: submission_key
+
+	column 'Submission ID'
+		dataType: string
+		lineageTag: da33acfc-2d6c-5972-8133-8cf6d919520f
+		summarizeBy: none
+		sourceColumn: submission_id
+
+	column 'Return Code'
+		dataType: string
+		lineageTag: 1f9bf1c2-3c95-5518-9c97-35513956030a
+		summarizeBy: none
+		sourceColumn: return_code
+
+	column 'Reporting Entity'
+		dataType: string
+		lineageTag: 97b4b6c4-bb27-5ff1-96ea-6261ee726bb3
+		summarizeBy: none
+		sourceColumn: reporting_entity
+
+	column Status
+		dataType: string
+		lineageTag: 8892e5f6-2234-5392-98e9-f4c893278f8c
+		summarizeBy: none
+		sourceColumn: status
+
+	column 'Submitted Date'
+		dataType: dateTime
+		lineageTag: 2c539b4b-eef5-5e1f-8d05-a15754145833
+		summarizeBy: none
+		sourceColumn: submitted_date
+
+	column 'Prepared By'
+		dataType: string
+		lineageTag: 6ab1dea0-f577-5575-8696-bb2e7132a884
+		summarizeBy: none
+		sourceColumn: prepared_by
+
+	partition Submission = entity
+		mode: directLake
+		source
+			entityName: dim_submission
+			schemaName: gold
+			expressionSource: DatabaseQuery
+

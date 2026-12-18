@@ -1,0 +1,61 @@
+table Submission
+	lineageTag: 608005b0-ed7e-5803-92dd-d606f0682a78
+
+	column submission_key
+		dataType: int64
+		lineageTag: c166eb9d-40a4-561f-a07b-d741885da454
+		sourceColumn: submission_key
+
+	column submission_id
+		dataType: string
+		lineageTag: 18a8ea1c-7ca3-5c68-8f44-aa04d8b42848
+		sourceColumn: submission_id
+
+	column return_code
+		dataType: string
+		lineageTag: 5c725f5d-310d-5060-869c-64231e965411
+		sourceColumn: return_code
+
+	column reporting_entity
+		dataType: string
+		lineageTag: d432adb8-184a-5844-978a-a296f8c33fd7
+		sourceColumn: reporting_entity
+
+	column status
+		dataType: string
+		lineageTag: f666cb07-5dee-5cc2-9f7b-2aa16c52a8a4
+		sourceColumn: status
+
+	column submitted_date
+		dataType: dateTime
+		lineageTag: d5b65e71-e466-5fe5-bdeb-363590760203
+		sourceColumn: submitted_date
+
+	column prepared_by
+		dataType: string
+		lineageTag: 30853b0e-3bb2-5653-92ea-27f00687492f
+		sourceColumn: prepared_by
+
+	partition Submission = entity
+		mode: directLake
+		source
+			entityName: dim_submission
+			schemaName: gold
+			expressionSource: DatabaseQuery
+
+		annotation ONT_WorkspaceId = 00000000-0000-0000-0000-000000000000
+
+		annotation ONT_ItemId = 30f27ce3-9304-b07b-44be-5cef8725c070
+
+		annotation ONT_ItemKind = Lakehouse
+
+		annotation ONT_ItemName = ONT_ALM_ITEM_NAME
+
+		annotation ONT_WorkspaceName = WORKSPACE_NAME_PLACEHOLDER
+
+		annotation ONT_SqlEndpoint = ONT_ALM_SQL_ENDPOINT
+
+		annotation ONT_SqlDatabase = ONT_ALM_SQL_DATABASE-Lakehouse:00000000-0000-0000-0000-000000000000:30f27ce3-9304-b07b-44be-5cef8725c070
+
+		annotation ONT_PinnedAtUtc = 2026-12-18T00:02:17Z
+

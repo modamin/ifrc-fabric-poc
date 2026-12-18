@@ -1,0 +1,90 @@
+/// An internal type is a term of a vocabulary.
+entityRelationship belongsToVocabulary
+	label: belongsToVocabulary
+	lineageTag: a27ce9a2-abf4-50cf-a802-fad775197e3e
+	fromEntity: InternalType
+	toEntity: Vocabulary
+
+	backingConfiguration
+		relationship: belongsToVocabulary_join
+
+/// An IFRC category is a term of a vocabulary.
+entityRelationship categoryInVocabulary
+	label: categoryInVocabulary
+	lineageTag: 5c57b661-60bf-5d4e-a834-b58a7614dad6
+	fromEntity: IfrcCategory
+	toEntity: Vocabulary
+
+	backingConfiguration
+		relationship: categoryInVocabulary_join
+
+/// A mapping starts from one internal type.
+entityRelationship mapsFrom
+	label: mapsFrom
+	lineageTag: 6cc9eb51-861b-52f1-8fa3-71ee834ec5bb
+	fromEntity: Mapping
+	toEntity: InternalType
+
+	backingConfiguration
+		relationship: mapsFrom_join
+
+/// A mapping targets one IFRC category.
+entityRelationship mapsTo
+	label: mapsTo
+	lineageTag: 12b325e5-d1d1-5953-bc32-11462a34a5d5
+	fromEntity: Mapping
+	toEntity: IfrcCategory
+
+	backingConfiguration
+		relationship: mapsTo_join
+
+/// A counterparty is classified internally with one type.
+entityRelationship hasInternalType
+	label: hasInternalType
+	lineageTag: cad24a4d-ae68-5ab1-95ce-5a7058ddbc19
+	fromEntity: Counterparty
+	toEntity: InternalType
+
+	backingConfiguration
+		relationship: hasInternalType_join
+
+/// A return line reports one counterparty.
+entityRelationship reportsOn
+	label: reportsOn
+	lineageTag: 02c0b891-3912-5b23-afc5-97c676b45c97
+	fromEntity: ReturnLine
+	toEntity: Counterparty
+
+	backingConfiguration
+		relationship: reportsOn_join
+
+/// The IFRC category the line was reported under.
+entityRelationship reportedUnder
+	label: reportedUnder
+	lineageTag: 9d0e0595-be8c-5f3d-b19f-b86898e2c663
+	fromEntity: ReturnLine
+	toEntity: IfrcCategory
+
+	backingConfiguration
+		relationship: reportedUnder_join
+
+/// The approved mapping that justified the line's category.
+entityRelationship basedOn
+	label: basedOn
+	lineageTag: 367d2cd3-185a-5287-9f9c-c9a1bef1c81d
+	fromEntity: ReturnLine
+	toEntity: Mapping
+
+	backingConfiguration
+		relationship: basedOn_join
+
+/// The submission the line was filed in.
+entityRelationship filedIn
+	label: filedIn
+	lineageTag: 95d4829d-8d6d-5439-86e8-7f5bd58d8a87
+	fromEntity: ReturnLine
+	toEntity: Submission
+
+	backingConfiguration
+		relationship: filedIn_join
+

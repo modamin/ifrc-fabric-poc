@@ -1,0 +1,98 @@
+{
+  "runtime": "TypeScript",
+  "functionsMetadata": [
+    {
+      "name": "publishVocab",
+      "scriptFile": "src\\function_app.ts",
+      "bindings": [
+        {
+          "name": "req",
+          "type": "httpTrigger",
+          "direction": "in",
+          "authLevel": "anonymous",
+          "methods": [
+            "post"
+          ],
+          "route": "publishVocab"
+        },
+        {
+          "name": "$return",
+          "type": "http",
+          "direction": "out"
+        },
+        {
+          "name": "__generic_Fabric",
+          "direction": "in",
+          "type": "FabricItem",
+          "alias": "",
+          "audienceType": "Fabric"
+        }
+      ],
+      "fabricProperties": {
+        "fabricMetadataSchemaVersion": "1.0",
+        "fabricFunctionReturnType": "Promise<PublishResult>",
+        "fabricFunctionParameters": [
+          {
+            "name": "ctx",
+            "dataType": "RayfinContext<AppSchema, AudienceType.Fabric>",
+            "hasDefaultValue": false
+          }
+        ]
+      },
+      "functionCode": "udf.func(\r\n  'publishVocab',\r\n  async (ctx: RayfinContext<AppSchema, AudienceType.Fabric>): Promise<PublishResult> => {\r\n    const data = ctx.getDataClient();\r\n    const [types, categories, mappings] = await Promise.all([\r\n      data.InternalType.select(['type_id', 'vocab_id', 'type_label', 'definition']).execute(),\r\n      data.IfrcCategory.select(['category_id', 'vocab_id', 'pref_label', 'definition', 'parent_category_id', 'is_reportable']).execute(),\r\n      data.Mapping.select([\r\n        'mapping_id', 'source_type_id', 'target_category_id', 'match_type', 'condition_field', 'condition_value',\r\n        'status', 'approved_by', 'approved_on', 'rationale',\r\n      ]).execute(),\r\n    ]);\r\n    const payload = buildPayload(types as TypeRow[], categories as CategoryRow[], mappings as MappingRow[]);\r\n\r\n    const res = await fetch(`${JOBS_URL}?jobType=RunNotebook`, {\r\n      method: 'POST',\r\n      headers: { Authorization: `Bearer ${ctx.Tokens.Fabric}`, 'Content-Type': 'application/json' },\r\n      body: JSON.stringify({\r\n        executionData: {\r\n          configuration: { defaultLakehouse: LAKEHOUSE },\r\n          parameters: {\r\n            vocab_json: { value: JSON.stringify(payload), type: 'string' },\r\n            published_by: { value: 'vocab-steward app', type: 'string' },\r\n          },\r\n        },\r\n      }),\r\n    });\r\n    if (res.status !== 202) throw await fabricError(res, 'Starting the publish notebook');\r\n    const jobId = (res.headers.get('location') ?? '').replace(/\\/$/, '').split('/').pop() ?? '';\r\n    console.log(`publishVocab started job ${jobId}`);\r\n    return { jobId, types: payload.types.length, categories: payload.categories.length, mappings: payload.mappings.length };\r\n  },\r\n  [],\r\n)",
+      "capabilities": []
+    },
+    {
+      "name": "getPublishStatus",
+      "scriptFile": "src\\function_app.ts",
+      "bindings": [
+        {
+          "name": "req",
+          "type": "httpTrigger",
+          "direction": "in",
+          "authLevel": "anonymous",
+          "methods": [
+            "post"
+          ],
+          "route": "getPublishStatus"
+        },
+        {
+          "name": "$return",
+          "type": "http",
+          "direction": "out"
+        },
+        {
+          "name": "__generic_Fabric",
+          "direction": "in",
+          "type": "FabricItem",
+          "alias": "",
+          "audienceType": "Fabric"
+        }
+      ],
+      "fabricProperties": {
+        "fabricMetadataSchemaVersion": "1.0",
+        "fabricFunctionReturnType": "Promise<PublishStatus>",
+        "fabricFunctionParameters": [
+          {
+            "name": "jobId",
+            "dataType": "string",
+            "hasDefaultValue": false
+          },
+          {
+            "name": "ctx",
+            "dataType": "RayfinContext<AppSchema, AudienceType.Fabric>",
+            "hasDefaultValue": false
+          }
+        ]
+      },
+      "functionCode": "udf.func(\r\n  'getPublishStatus',\r\n  async (jobId: string, ctx: RayfinContext<AppSchema, AudienceType.Fabric>): Promise<PublishStatus> => {\r\n    if (!/^[0-9a-f-]{36}$/i.test(jobId)) throw new Error('Invalid job id.');\r\n    const res = await fetch(`${JOBS_URL}/${jobId}`, { headers: { Authorization: `Bearer ${ctx.Tokens.Fabric}` } });\r\n    if (!res.ok) throw await fabricError(res, 'Reading the publish job');\r\n    const job = (await res.json()) as { status: string; failureReason?: { message?: string } | null };\r\n    return { status: job.status, failureReason: job.failureReason?.message ?? '' };\r\n  },\r\n  [],\r\n)",
+      "capabilities": []
+    }
+  ],
+  "packageVersions": {
+    "@microsoft/fabric-user-data-functions": "2.1.0"
+  },
+  "workerCapabilities": [
+    "secrets-endpoint"
+  ]
+}

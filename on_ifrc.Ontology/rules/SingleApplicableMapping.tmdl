@@ -1,0 +1,16 @@
+rule SingleApplicableMapping
+	statement: Each Counterparty must be classified by exactly one applicable approved Mapping. If no Mapping or more than one Mapping applies, the classification is unresolved and the Counterparty must not be reported until a regulatory steward resolves it.
+	lineageTag: e6929165-ff81-5156-9d27-ae72123fe90d
+
+	ruleReferencedEntity Counterparty
+
+	ruleReferencedEntity Mapping
+
+	ruleReferencedRelationship mapsFrom
+
+	ruleReferencedRelationship hasInternalType
+
+	ruleReferencedRelationship basedOn
+
+	annotation category = guardrail
+

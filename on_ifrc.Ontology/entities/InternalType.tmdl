@@ -1,0 +1,40 @@
+/// A bank internal counterparty type, for example Type 3 institution or Type 8 platform.
+entity InternalType
+	lineageTag: 2b9ab6c9-4b72-5f8e-992f-08eeb7bb285f
+	backingTable: InternalType
+	keyProperty: type_id
+
+	property type_id
+		dataType: string
+		lineageTag: dea3d1bd-cbed-56b7-8c86-2c14f5775a0c
+
+		backingConfiguration
+			valueColumn: InternalType.type_id
+
+	property vocab_id
+		dataType: string
+		lineageTag: 3c5c4598-e83a-5ea8-94da-a31ece26c01d
+
+		backingConfiguration
+			valueColumn: InternalType.vocab_id
+
+	property type_label
+		dataType: string
+		lineageTag: e410198f-3a7b-5fc4-b131-50a43dc42d35
+
+		backingConfiguration
+			valueColumn: InternalType.type_label
+
+	property definition
+		dataType: string
+		lineageTag: b1ad7ebc-9938-58dc-9d0b-29a955563095
+
+		backingConfiguration
+			valueColumn: InternalType.definition
+
+	synonym 'internal type'
+
+	synonym 'bank type'
+
+	synonym 'internal classification'
+

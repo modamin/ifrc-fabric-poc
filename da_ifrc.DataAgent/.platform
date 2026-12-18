@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataAgent",
+    "displayName": "da_ifrc",
+    "description": "IFRC IFRC PoC: ontology on_ifrc (lakehouse-bound, graph) plus semantic model sm_ifrc."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "f0f23d06-71c6-a3bd-4605-4a8ec7253bfd"
+  }
+}

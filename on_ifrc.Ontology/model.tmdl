@@ -1,0 +1,28 @@
+model Model
+
+ref table Vocabulary
+ref table InternalType
+ref table IfrcCategory
+ref table Mapping
+ref table Counterparty
+ref table ReturnLine
+ref table Submission
+
+ref entity Vocabulary
+ref entity InternalType
+ref entity IfrcCategory
+ref entity Mapping
+ref entity Counterparty
+ref entity ReturnLine
+ref entity Submission
+
+ref namespace default
+
+ref rule ApprovedMappingsOnly
+ref rule ExactMatchApplies
+ref rule NarrowMatchCondition
+ref rule SingleApplicableMapping
+ref rule ReportableCategoriesOnly
+ref rule LineMatchesItsMapping
+ref rule ExposureInCadMillions
+

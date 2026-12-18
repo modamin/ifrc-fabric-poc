@@ -1,0 +1,65 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/dataAgent/definition/ontology/1.0.0/schema.json",
+  "artifactId": "245ff012-4570-bf46-44cd-e1d5f031a6e8",
+  "workspaceId": "00000000-0000-0000-0000-000000000000",
+  "displayName": "on_ifrc",
+  "elements": [
+    {
+      "id": "Counterparty",
+      "is_selected": true,
+      "display_name": "Counterparty",
+      "type": "ontology.entity",
+      "description": "A legal entity the bank is exposed to, identified by cp_id, with its internal type and licence.",
+      "children": []
+    },
+    {
+      "id": "IfrcCategory",
+      "is_selected": true,
+      "display_name": "IfrcCategory",
+      "type": "ontology.entity",
+      "description": "An IFRC counterparty category. B1, B2 and B5 are reportable sub-categories of Category B.",
+      "children": []
+    },
+    {
+      "id": "InternalType",
+      "is_selected": true,
+      "display_name": "InternalType",
+      "type": "ontology.entity",
+      "description": "A bank internal counterparty type, for example Type 3 institution or Type 8 platform.",
+      "children": []
+    },
+    {
+      "id": "Mapping",
+      "is_selected": true,
+      "display_name": "Mapping",
+      "type": "ontology.entity",
+      "description": "A governed, approved crosswalk from an internal type to an IFRC category. When a condition is set, it applies only to counterparties whose attribute (condition_field) equals condition_value.",
+      "children": []
+    },
+    {
+      "id": "ReturnLine",
+      "is_selected": true,
+      "display_name": "ReturnLine",
+      "type": "ontology.entity",
+      "description": "A line of the IFRC Category B return: the exposure reported for one counterparty, the category it was reported under and the mapping that justified it.",
+      "children": []
+    },
+    {
+      "id": "Submission",
+      "is_selected": true,
+      "display_name": "Submission",
+      "type": "ontology.entity",
+      "description": "A filed IFRC return submission.",
+      "children": []
+    },
+    {
+      "id": "Vocabulary",
+      "is_selected": true,
+      "display_name": "Vocabulary",
+      "type": "ontology.entity",
+      "description": "A controlled vocabulary: the regulator's IFRC taxonomy or the bank's internal counterparty types.",
+      "children": []
+    }
+  ],
+  "entitiesWithUserAuthoredDescriptions": []
+}

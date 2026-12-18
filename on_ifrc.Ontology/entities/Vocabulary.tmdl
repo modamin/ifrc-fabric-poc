@@ -1,0 +1,45 @@
+/// A controlled vocabulary: the regulator's IFRC taxonomy or the bank's internal counterparty types.
+entity Vocabulary
+	lineageTag: 3ea66928-0adc-5389-956c-eba9b293a1a3
+	backingTable: Vocabulary
+	keyProperty: vocab_id
+
+	property vocab_id
+		dataType: string
+		lineageTag: ee4f8213-8a8f-5b5b-83e9-d10b48611aac
+
+		backingConfiguration
+			valueColumn: Vocabulary.vocab_id
+
+	property vocab_name
+		dataType: string
+		lineageTag: e997bf03-fd16-5115-a619-5042f8af603e
+
+		backingConfiguration
+			valueColumn: Vocabulary.vocab_name
+
+	property owner
+		dataType: string
+		lineageTag: ecc26f76-5125-550c-bda2-dfa185ed5ec5
+
+		backingConfiguration
+			valueColumn: Vocabulary.owner
+
+	property version
+		dataType: string
+		lineageTag: 85c16a39-0a1a-5ed0-a030-b4dd266ce864
+
+		backingConfiguration
+			valueColumn: Vocabulary.version
+
+	property description
+		dataType: string
+		lineageTag: 04bc2582-a2c2-5fc6-aa55-712feb6e672f
+
+		backingConfiguration
+			valueColumn: Vocabulary.description
+
+	synonym taxonomy
+
+	synonym 'code list'
+

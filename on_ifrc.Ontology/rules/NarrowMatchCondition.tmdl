@@ -1,0 +1,26 @@
+rule NarrowMatchCondition
+	statement: A Mapping whose match_type is narrowMatch applies to a Counterparty of its source InternalType only when the Counterparty attribute named in condition_field (for example licence) equals the Mapping's condition_value. If the condition is not met, that Mapping does not apply to the Counterparty.
+	lineageTag: 2790847a-4c19-59a8-95c0-13ba8274025d
+
+	ruleReferencedEntity Mapping
+		propertyScope: specific
+
+		ruleReferencedProperty match_type
+
+		ruleReferencedProperty condition_field
+
+		ruleReferencedProperty condition_value
+
+	ruleReferencedEntity Counterparty
+		propertyScope: specific
+
+		ruleReferencedProperty licence
+
+	ruleReferencedRelationship mapsFrom
+
+	ruleReferencedRelationship hasInternalType
+
+	ruleReferencedRelationship mapsTo
+
+	annotation category = classification
+

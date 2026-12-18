@@ -1,0 +1,71 @@
+table Counterparty
+	lineageTag: e310031f-eb52-5ebc-ab1a-df1a508b28bb
+
+	column counterparty_key
+		dataType: int64
+		lineageTag: 11b0fef2-2208-531c-a9f2-459a0f00f499
+		sourceColumn: counterparty_key
+
+	column cp_id
+		dataType: string
+		lineageTag: 9d5ea73b-04d1-5574-8747-d59b577d17e0
+		sourceColumn: cp_id
+
+	column legal_name
+		dataType: string
+		lineageTag: 0bb5a3c6-5739-5ed6-aaa8-96d42ee54e93
+		sourceColumn: legal_name
+
+	column internal_type_id
+		dataType: string
+		lineageTag: 2028320d-ab02-51d6-852a-8f7a9a91f0ca
+		sourceColumn: internal_type_id
+
+	column internal_type_label
+		dataType: string
+		lineageTag: a65e6d95-cf91-53cd-ade8-d957d724d751
+		sourceColumn: internal_type_label
+
+	column licence
+		dataType: string
+		lineageTag: 5b0ad7aa-5945-5254-9040-f526cd3d35d3
+		sourceColumn: licence
+
+	column valid_from
+		dataType: dateTime
+		lineageTag: a818c675-4f03-5b32-8127-54cdd5bd17e5
+		sourceColumn: valid_from
+
+	column valid_to
+		dataType: dateTime
+		lineageTag: a6d99e7b-b1e0-5e21-96f4-d4c51c4b4826
+		sourceColumn: valid_to
+
+	column is_current
+		dataType: boolean
+		lineageTag: 005a2d05-011d-598b-bd58-5647ad084cb0
+		sourceColumn: is_current
+
+	partition Counterparty = entity
+		mode: directLake
+		source
+			entityName: dim_counterparty
+			schemaName: gold
+			expressionSource: DatabaseQuery
+
+		annotation ONT_WorkspaceId = 00000000-0000-0000-0000-000000000000
+
+		annotation ONT_ItemId = 30f27ce3-9304-b07b-44be-5cef8725c070
+
+		annotation ONT_ItemKind = Lakehouse
+
+		annotation ONT_ItemName = ONT_ALM_ITEM_NAME
+
+		annotation ONT_WorkspaceName = WORKSPACE_NAME_PLACEHOLDER
+
+		annotation ONT_SqlEndpoint = ONT_ALM_SQL_ENDPOINT
+
+		annotation ONT_SqlDatabase = ONT_ALM_SQL_DATABASE-Lakehouse:00000000-0000-0000-0000-000000000000:30f27ce3-9304-b07b-44be-5cef8725c070
+
+		annotation ONT_PinnedAtUtc = 2026-12-18T00:02:17Z
+

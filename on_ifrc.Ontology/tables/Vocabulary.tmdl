@@ -1,0 +1,51 @@
+table Vocabulary
+	lineageTag: 1ff269a1-400a-5e0e-b5f4-1fb4e4c4f2c1
+
+	column vocab_id
+		dataType: string
+		lineageTag: 2e3bcd27-aaa7-51b7-8186-85b8aba3b6e2
+		sourceColumn: vocab_id
+
+	column vocab_name
+		dataType: string
+		lineageTag: 447c31a3-8675-56db-a1a9-9416cc4e6b44
+		sourceColumn: vocab_name
+
+	column owner
+		dataType: string
+		lineageTag: 57c1211c-ce9c-5f54-a82a-124db40863ad
+		sourceColumn: owner
+
+	column version
+		dataType: string
+		lineageTag: 6f43f0a5-afcd-5f2b-968a-2b3002281aa2
+		sourceColumn: version
+
+	column description
+		dataType: string
+		lineageTag: 6d2e0ca3-7877-5388-a612-51d8d509bff9
+		sourceColumn: description
+
+	partition Vocabulary = entity
+		mode: directLake
+		source
+			entityName: vocabulary
+			schemaName: vocab
+			expressionSource: DatabaseQuery
+
+		annotation ONT_WorkspaceId = 00000000-0000-0000-0000-000000000000
+
+		annotation ONT_ItemId = 30f27ce3-9304-b07b-44be-5cef8725c070
+
+		annotation ONT_ItemKind = Lakehouse
+
+		annotation ONT_ItemName = ONT_ALM_ITEM_NAME
+
+		annotation ONT_WorkspaceName = WORKSPACE_NAME_PLACEHOLDER
+
+		annotation ONT_SqlEndpoint = ONT_ALM_SQL_ENDPOINT
+
+		annotation ONT_SqlDatabase = ONT_ALM_SQL_DATABASE-Lakehouse:00000000-0000-0000-0000-000000000000:30f27ce3-9304-b07b-44be-5cef8725c070
+
+		annotation ONT_PinnedAtUtc = 2026-12-18T00:02:17Z
+

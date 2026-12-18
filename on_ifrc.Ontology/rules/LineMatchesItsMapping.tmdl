@@ -1,0 +1,24 @@
+rule LineMatchesItsMapping
+	statement: The IfrcCategory a ReturnLine is reportedUnder must be the target category of the Mapping the line is basedOn. A mismatch means the line was misclassified.
+	lineageTag: b569bf25-be2c-53b0-afdb-d441f6e6604e
+
+	ruleReferencedEntity ReturnLine
+		propertyScope: specific
+
+		ruleReferencedProperty category_key
+
+		ruleReferencedProperty mapping_key
+
+	ruleReferencedEntity Mapping
+		propertyScope: specific
+
+		ruleReferencedProperty target_category_key
+
+	ruleReferencedRelationship reportedUnder
+
+	ruleReferencedRelationship basedOn
+
+	ruleReferencedRelationship mapsTo
+
+	annotation category = reporting
+

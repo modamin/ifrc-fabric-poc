@@ -1,0 +1,96 @@
+/// A governed, approved crosswalk from an internal type to an IFRC category. When a condition is set, it applies only to counterparties whose attribute (condition_field) equals condition_value.
+entity Mapping
+	lineageTag: 82b763c7-9f59-52c8-a7ed-4b632f13c17c
+	backingTable: Mapping
+	keyProperty: mapping_key
+
+	property mapping_key
+		dataType: int64
+		lineageTag: e70ef589-cf3a-525e-9669-458b75433b47
+
+		backingConfiguration
+			valueColumn: Mapping.mapping_key
+
+	property mapping_id
+		dataType: string
+		lineageTag: 64afeb8f-897b-584a-8f90-aaf857fedd5d
+
+		backingConfiguration
+			valueColumn: Mapping.mapping_id
+
+	property source_type_id
+		dataType: string
+		lineageTag: 9973113d-39af-5a29-9d56-22e7ce2f547b
+
+		backingConfiguration
+			valueColumn: Mapping.source_type_id
+
+	property target_category_key
+		dataType: int64
+		lineageTag: ecffc4c3-a1a6-59ad-ad04-2b600f40ec20
+
+		backingConfiguration
+			valueColumn: Mapping.target_category_key
+
+	property target_category_id
+		dataType: string
+		lineageTag: 89f23990-0ca5-5e7f-aa9e-676e303acf2a
+
+		backingConfiguration
+			valueColumn: Mapping.target_category_id
+
+	property match_type
+		dataType: string
+		lineageTag: 92a3e71d-b33f-5ec3-a4cc-d5210d418077
+
+		backingConfiguration
+			valueColumn: Mapping.match_type
+
+	property condition_field
+		dataType: string
+		lineageTag: ac626c48-6952-5287-a94e-e704e6928dd7
+
+		backingConfiguration
+			valueColumn: Mapping.condition_field
+
+	property condition_value
+		dataType: string
+		lineageTag: 0ddac7ed-d690-59d2-a6d9-e32dbfd62aa8
+
+		backingConfiguration
+			valueColumn: Mapping.condition_value
+
+	property status
+		dataType: string
+		lineageTag: 2b60a3bb-599f-54f1-aca7-bb8ab3ff0d83
+
+		backingConfiguration
+			valueColumn: Mapping.status
+
+	property approved_by
+		dataType: string
+		lineageTag: c7290b82-564c-5cbd-9438-d07296d46d5c
+
+		backingConfiguration
+			valueColumn: Mapping.approved_by
+
+	property approved_on
+		dataType: dateTime
+		lineageTag: 8bf682d7-4770-581e-9678-158075b5b031
+
+		backingConfiguration
+			valueColumn: Mapping.approved_on
+
+	property rationale
+		dataType: string
+		lineageTag: 2681065f-9d9e-53a2-8730-d54234570b7f
+
+		backingConfiguration
+			valueColumn: Mapping.rationale
+
+	synonym crosswalk
+
+	synonym 'classification rule'
+
+	synonym 'mapping rule'
+

@@ -1,0 +1,20 @@
+relationship 00241253-5c26-57de-b297-6bc192de2dc5
+	fromColumn: 'Return Line'.'Counterparty Key'
+	toColumn: Counterparty.'Counterparty Key'
+
+relationship 3f775dc4-8aa2-5442-b09d-33f6542f9c04
+	fromColumn: 'Return Line'.'Category Key'
+	toColumn: 'IFRC Category'.'Category Key'
+
+relationship 7609d427-968d-5a39-9df8-6b2495c2617d
+	fromColumn: 'Return Line'.'Mapping Key'
+	toColumn: 'Classification Basis'.'Mapping Key'
+
+relationship 1ed139a4-446c-5aab-a860-800c8bc9c6f8
+	fromColumn: 'Return Line'.'Submission Key'
+	toColumn: Submission.'Submission Key'
+
+relationship 135bc340-e464-5499-8676-b59ff9f97f2f
+	fromColumn: 'Return Line'.'Period Date Key'
+	toColumn: Date.'Date Key'
+

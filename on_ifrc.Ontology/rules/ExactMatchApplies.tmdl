@@ -1,0 +1,24 @@
+rule ExactMatchApplies
+	statement: A Mapping whose match_type is exactMatch applies to every Counterparty that has the Mapping's source InternalType, with no further condition.
+	lineageTag: 2c158520-25f4-59ff-8a08-18d90463a1e7
+
+	ruleReferencedEntity Mapping
+		propertyScope: specific
+
+		ruleReferencedProperty match_type
+
+		ruleReferencedProperty source_type_id
+
+	ruleReferencedEntity Counterparty
+		propertyScope: specific
+
+		ruleReferencedProperty internal_type_id
+
+	ruleReferencedEntity InternalType
+
+	ruleReferencedRelationship mapsFrom
+
+	ruleReferencedRelationship hasInternalType
+
+	annotation category = classification
+

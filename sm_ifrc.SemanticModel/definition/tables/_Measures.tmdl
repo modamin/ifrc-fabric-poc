@@ -1,0 +1,31 @@
+/// Governed measures for the IFRC Category B return.
+table _Measures
+	lineageTag: 70e21a18-5a49-5524-9fe6-fe095afd9f16
+
+	/// Reported exposure in CAD millions (sum of return-line amounts).
+	measure 'Total Exposure' = SUM('Return Line'[Exposure Amount])
+		formatString: #,##0.00
+		lineageTag: 0f62d294-575a-574d-9ce6-26ec2f024587
+
+	/// Number of distinct counterparties reported.
+	measure 'Counterparty Count' = DISTINCTCOUNT('Return Line'[Counterparty Key])
+		formatString: 0
+		lineageTag: 3943c32f-aef0-5e37-b7a6-77e9170318b8
+
+	/// Number of return lines.
+	measure 'Line Count' = COUNTROWS('Return Line')
+		formatString: 0
+		lineageTag: fbe4994d-ca3c-5356-a756-1407ebd89d3e
+
+	column Value
+		dataType: string
+		isHidden
+		lineageTag: 69058b51-e762-5fa2-8540-b006269c2c00
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Value]
+
+	partition _Measures = calculated
+		mode: import
+		source = {""}
+

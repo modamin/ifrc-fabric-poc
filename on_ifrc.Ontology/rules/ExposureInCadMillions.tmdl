@@ -1,0 +1,19 @@
+rule ExposureInCadMillions
+	statement: exposure_amount on a ReturnLine is in CAD millions. The total exposure of an IfrcCategory for a Submission is the sum of exposure_amount over the ReturnLines reportedUnder that category and filedIn that Submission.
+	lineageTag: 43d5140d-3ed4-5f04-bafd-8e245719ba71
+
+	ruleReferencedEntity ReturnLine
+		propertyScope: specific
+
+		ruleReferencedProperty exposure_amount
+
+		ruleReferencedProperty currency
+
+	ruleReferencedEntity Submission
+
+	ruleReferencedRelationship reportedUnder
+
+	ruleReferencedRelationship filedIn
+
+	annotation category = reporting
+

@@ -1,0 +1,86 @@
+table Mapping
+	lineageTag: 85092f43-458e-50a2-b433-dc8e12527619
+
+	column mapping_key
+		dataType: int64
+		lineageTag: da90bd11-0ac7-5d7a-b934-a9f7532415a1
+		sourceColumn: mapping_key
+
+	column mapping_id
+		dataType: string
+		lineageTag: c090024a-2d0f-59e1-8f21-79bc12fa64e5
+		sourceColumn: mapping_id
+
+	column source_type_id
+		dataType: string
+		lineageTag: f91bb720-04f8-5409-8b7e-d0c3865ebd01
+		sourceColumn: source_type_id
+
+	column target_category_key
+		dataType: int64
+		lineageTag: 07a83ea8-216b-540b-abe9-2da15935e7d5
+		sourceColumn: target_category_key
+
+	column target_category_id
+		dataType: string
+		lineageTag: 6506d528-487d-5b32-bda2-20d7f52929d7
+		sourceColumn: target_category_id
+
+	column match_type
+		dataType: string
+		lineageTag: a2f26f85-121a-5ee3-b6d2-1f88138e6fea
+		sourceColumn: match_type
+
+	column condition_field
+		dataType: string
+		lineageTag: 59524c98-4f6d-5728-a8f6-2018bb1bc1e1
+		sourceColumn: condition_field
+
+	column condition_value
+		dataType: string
+		lineageTag: f1988bdb-57ea-5e47-880f-a88a0a3465e3
+		sourceColumn: condition_value
+
+	column status
+		dataType: string
+		lineageTag: 3809921d-b490-5a15-824b-3136e1ba0b4a
+		sourceColumn: status
+
+	column approved_by
+		dataType: string
+		lineageTag: 19b67992-1d42-5057-ba4a-d0d19588a226
+		sourceColumn: approved_by
+
+	column approved_on
+		dataType: dateTime
+		lineageTag: 6016232b-bec5-5693-a803-5b0be45d8e4e
+		sourceColumn: approved_on
+
+	column rationale
+		dataType: string
+		lineageTag: 632ba93e-6c37-5605-9c1a-51e8a50b8245
+		sourceColumn: rationale
+
+	partition Mapping = entity
+		mode: directLake
+		source
+			entityName: mapping
+			schemaName: vocab
+			expressionSource: DatabaseQuery
+
+		annotation ONT_WorkspaceId = 00000000-0000-0000-0000-000000000000
+
+		annotation ONT_ItemId = 30f27ce3-9304-b07b-44be-5cef8725c070
+
+		annotation ONT_ItemKind = Lakehouse
+
+		annotation ONT_ItemName = ONT_ALM_ITEM_NAME
+
+		annotation ONT_WorkspaceName = WORKSPACE_NAME_PLACEHOLDER
+
+		annotation ONT_SqlEndpoint = ONT_ALM_SQL_ENDPOINT
+
+		annotation ONT_SqlDatabase = ONT_ALM_SQL_DATABASE-Lakehouse:00000000-0000-0000-0000-000000000000:30f27ce3-9304-b07b-44be-5cef8725c070
+
+		annotation ONT_PinnedAtUtc = 2026-12-18T00:02:17Z
+

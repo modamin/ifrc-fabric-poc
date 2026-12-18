@@ -1,0 +1,64 @@
+/// Calendar date.
+table Date
+	lineageTag: 0cda757a-c038-5c9d-ba72-0dfb6a393fab
+	dataCategory: Time
+
+	column 'Date Key'
+		dataType: int64
+		isHidden
+		lineageTag: 47122726-001e-52d1-9261-bcd388e8e287
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: 29491a53-a374-5d50-862b-0d7708f30344
+		summarizeBy: none
+		sourceColumn: date
+
+	column Year
+		dataType: int64
+		lineageTag: 67e72fd6-8173-5f3e-a50e-96b1759870b1
+		summarizeBy: none
+		sourceColumn: year
+
+	column 'Quarter Number'
+		dataType: int64
+		lineageTag: fa3ad82b-1eb6-51a8-92fb-c5bc92bea9a9
+		summarizeBy: none
+		sourceColumn: quarter_number
+
+	column 'Quarter Label'
+		dataType: string
+		lineageTag: dab9a9a1-b023-540a-a707-536337318c21
+		summarizeBy: none
+		sourceColumn: quarter_label
+
+	column 'Month Number'
+		dataType: int64
+		lineageTag: d2253617-ef32-54b9-9ada-10d593f2b7e6
+		summarizeBy: none
+		sourceColumn: month_number
+
+	column 'Month Name'
+		dataType: string
+		lineageTag: 6d4c8ee0-4317-5dff-8a1c-db7a88c3de2a
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: 'Month Number'
+
+	column 'Is Month End'
+		dataType: boolean
+		lineageTag: f1070ecc-eced-5509-ba84-e9b32c6827a0
+		summarizeBy: none
+		sourceColumn: is_month_end
+
+	partition Date = entity
+		mode: directLake
+		source
+			entityName: dim_date
+			schemaName: gold
+			expressionSource: DatabaseQuery
+

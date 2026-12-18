@@ -1,0 +1,66 @@
+/// A line of the IFRC Category B return: the exposure reported for one counterparty, the category it was reported under and the mapping that justified it.
+entity ReturnLine
+	lineageTag: 37a6b334-4a06-54f8-918a-7084387cba5d
+	backingTable: ReturnLine
+	keyProperty: line_id
+
+	property line_id
+		dataType: string
+		lineageTag: c20939c2-af7a-5a93-ab83-f252f1bebcfb
+
+		backingConfiguration
+			valueColumn: ReturnLine.line_id
+
+	property submission_key
+		dataType: int64
+		lineageTag: cca28fc1-6c85-5e18-a0b2-5999dd7249d0
+
+		backingConfiguration
+			valueColumn: ReturnLine.submission_key
+
+	property period_date_key
+		dataType: int64
+		lineageTag: ef94a819-fcb2-5c62-9c6e-ee67c42eaed8
+
+		backingConfiguration
+			valueColumn: ReturnLine.period_date_key
+
+	property counterparty_key
+		dataType: int64
+		lineageTag: b94e91e5-253e-56b5-bf45-46af089c2fe1
+
+		backingConfiguration
+			valueColumn: ReturnLine.counterparty_key
+
+	property category_key
+		dataType: int64
+		lineageTag: 765be633-a793-5fdb-9f2d-dc70a29d3d42
+
+		backingConfiguration
+			valueColumn: ReturnLine.category_key
+
+	property mapping_key
+		dataType: int64
+		lineageTag: d34f5997-af7d-5eb5-a218-d863884af68f
+
+		backingConfiguration
+			valueColumn: ReturnLine.mapping_key
+
+	property exposure_amount
+		dataType: decimal
+		lineageTag: 0243adb3-5e4c-55f3-b102-4ba50fe37e0a
+
+		backingConfiguration
+			valueColumn: ReturnLine.exposure_amount
+
+	property currency
+		dataType: string
+		lineageTag: 5b0f3a6c-9cb0-53a7-87cc-a4eee8e4943f
+
+		backingConfiguration
+			valueColumn: ReturnLine.currency
+
+	synonym 'return line'
+
+	synonym 'reported exposure'
+

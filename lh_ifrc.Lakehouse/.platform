@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Lakehouse",
+    "displayName": "lh_ifrc",
+    "description": "ontology PoC: vocab (controlled vocabulary) and gold (return star) schemas."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "30f27ce3-9304-b07b-44be-5cef8725c070"
+  }
+}

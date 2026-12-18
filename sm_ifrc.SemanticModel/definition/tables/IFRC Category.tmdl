@@ -1,0 +1,65 @@
+/// IFRC counterparty category from the controlled vocabulary, with its broader parent.
+table 'IFRC Category'
+	lineageTag: 3f7bb01d-a3dc-5c1e-84c7-39f10066eb72
+
+	column 'Category Key'
+		dataType: int64
+		isHidden
+		lineageTag: e0225ca1-3fc1-5ac3-8a61-e5c442f1176a
+		summarizeBy: none
+		sourceColumn: category_key
+
+	column 'Category ID'
+		dataType: string
+		lineageTag: a0e3a0ae-f8e1-5ff8-a12a-fb8261cf9321
+		summarizeBy: none
+		sourceColumn: category_id
+
+	column 'Category Label'
+		dataType: string
+		lineageTag: adb90a9b-bb80-5618-887a-2e6d0116f83d
+		summarizeBy: none
+		sourceColumn: category_label
+
+	column Definition
+		dataType: string
+		lineageTag: a095513b-b0e8-5ded-a9d7-ccc5a34a6e21
+		summarizeBy: none
+		sourceColumn: definition
+
+	column 'Parent Category ID'
+		dataType: string
+		lineageTag: a34f4d91-a68f-5c14-82e7-2cf5ae9b591f
+		summarizeBy: none
+		sourceColumn: parent_category_id
+
+	column 'Parent Category Label'
+		dataType: string
+		lineageTag: 15793aef-9f97-5387-bbe6-53aabc9d4eb9
+		summarizeBy: none
+		sourceColumn: parent_category_label
+
+	column 'Is Reportable'
+		dataType: boolean
+		lineageTag: 9e3ea861-72b4-527d-857e-27e41cbde68f
+		summarizeBy: none
+		sourceColumn: is_reportable
+
+	hierarchy 'Category Hierarchy'
+		lineageTag: 9386fefa-6cb0-5756-be99-ec94a61d078c
+
+		level 'Parent Category'
+			lineageTag: a5128c35-69fa-5d87-90ae-f31bc18a5a1f
+			column: 'Parent Category Label'
+
+		level Category
+			lineageTag: 87baabe7-df73-560e-8d43-0ed2cc2bb47d
+			column: 'Category Label'
+
+	partition 'IFRC Category' = entity
+		mode: directLake
+		source
+			entityName: dim_ifrc_category
+			schemaName: gold
+			expressionSource: DatabaseQuery
+

@@ -1,0 +1,264 @@
+{
+  "$schema": "https://github.com/Azure/data-api-builder/releases/latest/download/dab.draft.schema.json",
+  "entities": {
+    "IfrcCategory": {
+      "source": "IfrcCategories",
+      "permissions": [
+        {
+          "role": "authenticated",
+          "actions": [
+            "*"
+          ]
+        }
+      ],
+      "x-schema": {
+        "fields": {
+          "id": {
+            "dbType": "UNIQUEIDENTIFIER",
+            "nullable": false,
+            "defaultValue": null
+          },
+          "category_id": {
+            "dbType": "NVARCHAR(40)",
+            "nullable": false,
+            "defaultValue": null
+          },
+          "vocab_id": {
+            "dbType": "NVARCHAR(40)",
+            "nullable": false,
+            "defaultValue": null
+          },
+          "pref_label": {
+            "dbType": "NVARCHAR(200)",
+            "nullable": false,
+            "defaultValue": null
+          },
+          "definition": {
+            "dbType": "NVARCHAR(1000)",
+            "nullable": true,
+            "defaultValue": null
+          },
+          "parent_category_id": {
+            "dbType": "NVARCHAR(40)",
+            "nullable": true,
+            "defaultValue": null
+          },
+          "is_reportable": {
+            "dbType": "BIT",
+            "nullable": false,
+            "defaultValue": true
+          }
+        },
+        "constraints": {
+          "primaryKey": {
+            "name": "PK_IfrcCategories",
+            "columns": [
+              "id"
+            ]
+          },
+          "foreignKeys": [],
+          "checkConstraints": [
+            {
+              "name": "CK_IfrcCategories_category_id_minlen",
+              "expression": "LEN([category_id]) \u003E= 1"
+            },
+            {
+              "name": "CK_IfrcCategories_vocab_id_minlen",
+              "expression": "LEN([vocab_id]) \u003E= 1"
+            },
+            {
+              "name": "CK_IfrcCategories_pref_label_minlen",
+              "expression": "LEN([pref_label]) \u003E= 1"
+            }
+          ],
+          "uniqueConstraints": []
+        }
+      },
+      "relationships": null,
+      "mappings": null
+    },
+    "InternalType": {
+      "source": "InternalTypes",
+      "permissions": [
+        {
+          "role": "authenticated",
+          "actions": [
+            "*"
+          ]
+        }
+      ],
+      "x-schema": {
+        "fields": {
+          "id": {
+            "dbType": "UNIQUEIDENTIFIER",
+            "nullable": false,
+            "defaultValue": null
+          },
+          "type_id": {
+            "dbType": "NVARCHAR(40)",
+            "nullable": false,
+            "defaultValue": null
+          },
+          "vocab_id": {
+            "dbType": "NVARCHAR(40)",
+            "nullable": false,
+            "defaultValue": null
+          },
+          "type_label": {
+            "dbType": "NVARCHAR(200)",
+            "nullable": false,
+            "defaultValue": null
+          },
+          "definition": {
+            "dbType": "NVARCHAR(1000)",
+            "nullable": true,
+            "defaultValue": null
+          }
+        },
+        "constraints": {
+          "primaryKey": {
+            "name": "PK_InternalTypes",
+            "columns": [
+              "id"
+            ]
+          },
+          "foreignKeys": [],
+          "checkConstraints": [
+            {
+              "name": "CK_InternalTypes_type_id_minlen",
+              "expression": "LEN([type_id]) \u003E= 1"
+            },
+            {
+              "name": "CK_InternalTypes_vocab_id_minlen",
+              "expression": "LEN([vocab_id]) \u003E= 1"
+            },
+            {
+              "name": "CK_InternalTypes_type_label_minlen",
+              "expression": "LEN([type_label]) \u003E= 1"
+            }
+          ],
+          "uniqueConstraints": []
+        }
+      },
+      "relationships": null,
+      "mappings": null
+    },
+    "Mapping": {
+      "source": "Mappings",
+      "permissions": [
+        {
+          "role": "authenticated",
+          "actions": [
+            "*"
+          ]
+        }
+      ],
+      "x-schema": {
+        "fields": {
+          "id": {
+            "dbType": "UNIQUEIDENTIFIER",
+            "nullable": false,
+            "defaultValue": null
+          },
+          "mapping_id": {
+            "dbType": "NVARCHAR(40)",
+            "nullable": false,
+            "defaultValue": null
+          },
+          "source_type_id": {
+            "dbType": "NVARCHAR(40)",
+            "nullable": false,
+            "defaultValue": null
+          },
+          "target_category_id": {
+            "dbType": "NVARCHAR(40)",
+            "nullable": false,
+            "defaultValue": null
+          },
+          "match_type": {
+            "dbType": "NVARCHAR(11)",
+            "nullable": false,
+            "defaultValue": null
+          },
+          "condition_field": {
+            "dbType": "NVARCHAR(80)",
+            "nullable": true,
+            "defaultValue": null
+          },
+          "condition_value": {
+            "dbType": "NVARCHAR(200)",
+            "nullable": true,
+            "defaultValue": null
+          },
+          "status": {
+            "dbType": "NVARCHAR(8)",
+            "nullable": false,
+            "defaultValue": null
+          },
+          "proposed_by": {
+            "dbType": "NVARCHAR(200)",
+            "nullable": false,
+            "defaultValue": null
+          },
+          "approved_by": {
+            "dbType": "NVARCHAR(200)",
+            "nullable": true,
+            "defaultValue": null
+          },
+          "approved_on": {
+            "dbType": "DATETIME2",
+            "nullable": true,
+            "defaultValue": null
+          },
+          "rationale": {
+            "dbType": "NVARCHAR(2000)",
+            "nullable": false,
+            "defaultValue": null
+          }
+        },
+        "constraints": {
+          "primaryKey": {
+            "name": "PK_Mappings",
+            "columns": [
+              "id"
+            ]
+          },
+          "foreignKeys": [],
+          "checkConstraints": [
+            {
+              "name": "CK_Mappings_mapping_id_minlen",
+              "expression": "LEN([mapping_id]) \u003E= 1"
+            },
+            {
+              "name": "CK_Mappings_source_type_id_minlen",
+              "expression": "LEN([source_type_id]) \u003E= 1"
+            },
+            {
+              "name": "CK_Mappings_target_category_id_minlen",
+              "expression": "LEN([target_category_id]) \u003E= 1"
+            },
+            {
+              "name": "CK_Mappings_match_type",
+              "expression": "[match_type] COLLATE Latin1_General_100_BIN2 IN (\u0027exactMatch\u0027, \u0027narrowMatch\u0027, \u0027broadMatch\u0027, \u0027closeMatch\u0027)"
+            },
+            {
+              "name": "CK_Mappings_status",
+              "expression": "[status] COLLATE Latin1_General_100_BIN2 IN (\u0027proposed\u0027, \u0027approved\u0027, \u0027rejected\u0027, \u0027retired\u0027)"
+            },
+            {
+              "name": "CK_Mappings_proposed_by_minlen",
+              "expression": "LEN([proposed_by]) \u003E= 1"
+            },
+            {
+              "name": "CK_Mappings_rationale_minlen",
+              "expression": "LEN([rationale]) \u003E= 1"
+            }
+          ],
+          "uniqueConstraints": []
+        }
+      },
+      "relationships": null,
+      "mappings": null
+    }
+  }
+}

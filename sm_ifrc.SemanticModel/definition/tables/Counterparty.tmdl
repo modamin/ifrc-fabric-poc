@@ -1,0 +1,66 @@
+/// Counterparty with the bank's internal type and the licence that drives Type 8 classification.
+table Counterparty
+	lineageTag: 73af03d0-bdcb-5186-9b9d-d6ae74fa40f9
+
+	column 'Counterparty Key'
+		dataType: int64
+		isHidden
+		lineageTag: 9e6ca7c5-357a-55e8-aa82-ab5a5acc2ee9
+		summarizeBy: none
+		sourceColumn: counterparty_key
+
+	column 'Counterparty ID'
+		dataType: string
+		lineageTag: e9f27761-716b-55d1-8de2-e01e9aed5488
+		summarizeBy: none
+		sourceColumn: cp_id
+
+	column 'Legal Name'
+		dataType: string
+		lineageTag: 1ae9882a-e542-5e1a-b418-d84bd9a85f53
+		summarizeBy: none
+		sourceColumn: legal_name
+
+	column 'Internal Type ID'
+		dataType: string
+		lineageTag: f551a2eb-aa52-55b1-b6b5-15ea7a5d8cf4
+		summarizeBy: none
+		sourceColumn: internal_type_id
+
+	column 'Internal Type Label'
+		dataType: string
+		lineageTag: 046113ee-3c78-52b3-a9b9-23efc781e9b6
+		summarizeBy: none
+		sourceColumn: internal_type_label
+
+	column Licence
+		dataType: string
+		lineageTag: eb1f2de9-7758-5f84-b82f-44faace2941f
+		summarizeBy: none
+		sourceColumn: licence
+
+	column 'Valid From'
+		dataType: dateTime
+		lineageTag: b40aaedc-eac2-57da-b9a1-e69cc4f2bfa0
+		summarizeBy: none
+		sourceColumn: valid_from
+
+	column 'Valid To'
+		dataType: dateTime
+		lineageTag: 6fe6c8bd-dc36-5a3d-816c-bca8732dbd90
+		summarizeBy: none
+		sourceColumn: valid_to
+
+	column 'Is Current'
+		dataType: boolean
+		lineageTag: d5cdea43-99f4-519f-a2a6-5adf802ef15a
+		summarizeBy: none
+		sourceColumn: is_current
+
+	partition Counterparty = entity
+		mode: directLake
+		source
+			entityName: dim_counterparty
+			schemaName: gold
+			expressionSource: DatabaseQuery
+

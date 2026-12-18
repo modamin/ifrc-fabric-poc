@@ -1,0 +1,66 @@
+/// One line of the Q1 2026 IFRC Category B return: one counterparty on one submission.
+table 'Return Line'
+	lineageTag: b2883ecc-eb8b-5e14-a39a-efaa3ed5de8a
+
+	column 'Line ID'
+		dataType: string
+		lineageTag: d67cdd1c-efa7-5cc5-b5bd-53cbff0a0d1f
+		summarizeBy: none
+		sourceColumn: line_id
+
+	column 'Submission Key'
+		dataType: int64
+		isHidden
+		lineageTag: 5967aed9-1315-55fb-91a8-eebd126e2012
+		summarizeBy: none
+		sourceColumn: submission_key
+
+	column 'Period Date Key'
+		dataType: int64
+		isHidden
+		lineageTag: a3d10955-ca21-54e9-9121-d59c8362893d
+		summarizeBy: none
+		sourceColumn: period_date_key
+
+	column 'Counterparty Key'
+		dataType: int64
+		isHidden
+		lineageTag: f4e79dbe-c2c8-52d8-b8fc-a84831116fbc
+		summarizeBy: none
+		sourceColumn: counterparty_key
+
+	column 'Category Key'
+		dataType: int64
+		isHidden
+		lineageTag: 40bcdb9a-3617-581a-ba9c-3f58e0f79f58
+		summarizeBy: none
+		sourceColumn: category_key
+
+	column 'Mapping Key'
+		dataType: int64
+		isHidden
+		lineageTag: a55cfd1f-f2a6-50c1-b438-60b956d4493b
+		summarizeBy: none
+		sourceColumn: mapping_key
+
+	column 'Exposure Amount'
+		dataType: decimal
+		isHidden
+		formatString: #,##0.00
+		lineageTag: 76eea260-bc67-5279-b914-cee31d234ff7
+		summarizeBy: none
+		sourceColumn: exposure_amount
+
+	column Currency
+		dataType: string
+		lineageTag: 0e082ccc-54e7-5f8e-94f3-29b4abb2268d
+		summarizeBy: none
+		sourceColumn: currency
+
+	partition 'Return Line' = entity
+		mode: directLake
+		source
+			entityName: fact_return_line
+			schemaName: gold
+			expressionSource: DatabaseQuery
+

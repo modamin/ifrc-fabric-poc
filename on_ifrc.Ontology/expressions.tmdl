@@ -1,0 +1,7 @@
+expression DatabaseQuery =
+		let
+		    Source = AzureStorage.DataLake("https://onelake.dfs.fabric.microsoft.com/00000000-0000-0000-0000-000000000000/30f27ce3-9304-b07b-44be-5cef8725c070", [HierarchicalNavigation=true])
+		in
+		    Source
+	lineageTag: e9f46120-30d7-5059-9047-fbafa2e42c35
+

@@ -1,0 +1,17 @@
+rule ReportableCategoriesOnly
+	statement: A ReturnLine must be reported under an IfrcCategory whose is_reportable is true. Category B (ifrc:CAT_B) is a grouping term; its sub-categories B1, B2 and B5 are the reportable categories.
+	lineageTag: 718089d9-8bd3-5981-8169-5ce8586236be
+
+	ruleReferencedEntity IfrcCategory
+		propertyScope: specific
+
+		ruleReferencedProperty is_reportable
+
+		ruleReferencedProperty parent_category_key
+
+	ruleReferencedEntity ReturnLine
+
+	ruleReferencedRelationship reportedUnder
+
+	annotation category = reporting
+

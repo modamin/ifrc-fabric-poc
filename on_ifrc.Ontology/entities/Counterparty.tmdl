@@ -1,0 +1,75 @@
+/// A legal entity the bank is exposed to, identified by cp_id, with its internal type and licence.
+entity Counterparty
+	lineageTag: 1689749b-d217-55f4-8f95-e5158a6df1e5
+	backingTable: Counterparty
+	keyProperty: counterparty_key
+
+	property counterparty_key
+		dataType: int64
+		lineageTag: d1de6150-2c6b-53fb-b53f-021d83d0c2df
+
+		backingConfiguration
+			valueColumn: Counterparty.counterparty_key
+
+	property cp_id
+		dataType: string
+		lineageTag: b0d9a96d-b6b3-545c-be8a-4ca8c856d029
+
+		backingConfiguration
+			valueColumn: Counterparty.cp_id
+
+	property legal_name
+		dataType: string
+		lineageTag: a3c5dd23-00b1-5561-bd84-3e7e7990dfb5
+
+		backingConfiguration
+			valueColumn: Counterparty.legal_name
+
+	property internal_type_id
+		dataType: string
+		lineageTag: f03aa8c7-7d2a-5bf3-ae31-3227694c52ee
+
+		backingConfiguration
+			valueColumn: Counterparty.internal_type_id
+
+	property internal_type_label
+		dataType: string
+		lineageTag: 413d8288-d0ae-5b6c-a643-0e9863391ffd
+
+		backingConfiguration
+			valueColumn: Counterparty.internal_type_label
+
+	property licence
+		dataType: string
+		lineageTag: 3d1f489e-42d9-5546-bbaa-3a5f239fec1a
+
+		backingConfiguration
+			valueColumn: Counterparty.licence
+
+	property valid_from
+		dataType: dateTime
+		lineageTag: 023ba6b4-2cba-5f72-bd4f-adf075fe3fc8
+
+		backingConfiguration
+			valueColumn: Counterparty.valid_from
+
+	property valid_to
+		dataType: dateTime
+		lineageTag: fc836e98-bc0b-57e0-a96f-e3710de68b5e
+
+		backingConfiguration
+			valueColumn: Counterparty.valid_to
+
+	property is_current
+		dataType: boolean
+		lineageTag: a10c9b41-9ee7-502b-ac22-361249ccadda
+
+		backingConfiguration
+			valueColumn: Counterparty.is_current
+
+	synonym counterparty
+
+	synonym client
+
+	synonym obligor
+

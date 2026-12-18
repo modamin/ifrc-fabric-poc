@@ -1,0 +1,39 @@
+services:
+  auth:
+    expiryInMinutes: 60
+    password:
+      enabled: false
+    fabric:
+      enabled: true
+      externalEntraExchange: true
+    allowedRedirectUris:
+    - http://localhost:5173
+    - http://127.0.0.1:5173
+    - https://jazzy-ferry-3734fb970c-westus3.webapp.fabricapps.net
+    enabled: true
+  data:
+    dialect: mssql
+    allowIntrospection: false
+    enabled: true
+  storage:
+    enabled: false
+  staticHosting:
+    indexDocument: index.html
+    anonymousAccess: false
+    embedded:
+      only: true
+    enabled: true
+  functions:
+    auth:
+      type: application
+    enabled: true
+connectors:
+  publishedvocab:
+    connector: fabric-sqlanalytics
+    operations:
+    - name: read
+    auth:
+      type: delegated
+    config:
+      workspaceId: 9052866f-5d3d-46ce-8aa5-caf39ca05c02
+      itemId: 9c128dd5-b500-4576-bf99-7056403a70d6

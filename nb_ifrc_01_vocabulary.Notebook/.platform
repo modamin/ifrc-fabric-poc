@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "nb_ifrc_01_vocabulary",
+    "description": "IFRC ontology PoC (fictional data)"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "6a159c8c-06d0-ab69-44ac-7f23c624b7e8"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "sm_ifrc",
+    "description": "IFRC PoC: Direct Lake star over the gold return (how much)."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "625f4a27-be77-9a60-4589-5726ec2523de"
+  }
+}

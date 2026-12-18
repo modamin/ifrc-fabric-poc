@@ -1,0 +1,507 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/dataAgent/definition/dataSource/1.0.0/schema.json",
+  "artifactId": "625f4a27-be77-9a60-4589-5726ec2523de",
+  "workspaceId": "00000000-0000-0000-0000-000000000000",
+  "dataSourceInstructions": "Use the Total Exposure measure for exposure amounts (CAD millions).",
+  "displayName": "sm_ifrc",
+  "type": "semantic_model",
+  "userDescription": "The IFRC Category B return as reported: exposure by IFRC category, counterparty and submission.",
+  "metadata": null,
+  "elements": [
+    {
+      "id": "2caac31c-6b51-512a-9861-a284dec6b522",
+      "is_selected": true,
+      "display_name": "Classification Basis",
+      "type": "semantic_model.table",
+      "description": null,
+      "children": [
+        {
+          "id": "6b584f98-3b64-55d9-8a3f-847a7c3f5047",
+          "is_selected": true,
+          "display_name": "Mapping Key",
+          "type": "semantic_model.column",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "87f76bf0-d018-5987-a4c8-22e0f7327eac",
+          "is_selected": true,
+          "display_name": "Mapping ID",
+          "type": "semantic_model.column",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "2eb381a1-f2b9-5f4e-891f-ebd05611d100",
+          "is_selected": true,
+          "display_name": "Source Type ID",
+          "type": "semantic_model.column",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "ef3d8f6e-7e7d-58c8-8b10-35ecafe4f257",
+          "is_selected": true,
+          "display_name": "Target Category ID",
+          "type": "semantic_model.column",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "753aeefb-6069-56cb-b1a9-054b59707c26",
+          "is_selected": true,
+          "display_name": "Match Type",
+          "type": "semantic_model.column",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "038903be-29a1-5be4-ab55-9eccd769e803",
+          "is_selected": true,
+          "display_name": "Condition Field",
+          "type": "semantic_model.column",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "335424f5-6e1c-5665-b546-edeb5288ee98",
+          "is_selected": true,
+          "display_name": "Condition Value",
+          "type": "semantic_model.column",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "52438d4c-6349-5da8-98f9-c9a6be07b44a",
+          "is_selected": true,
+          "display_name": "Status",
+          "type": "semantic_model.column",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "e76d7c6c-c1f5-5eda-8f29-35281932f12e",
+          "is_selected": true,
+          "display_name": "Approved By",
+          "type": "semantic_model.column",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "2e04941f-99b9-53a1-9a92-c19d379826a0",
+          "is_selected": true,
+          "display_name": "Approved On",
+          "type": "semantic_model.column",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "25428dc0-cce0-56d5-b37f-682e15e5c554",
+          "is_selected": true,
+          "display_name": "Rationale",
+          "type": "semantic_model.column",
+          "description": null,
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "eb1881a8-ab2d-503a-9e69-4601d59d39be",
+      "is_selected": true,
+      "display_name": "Counterparty",
+      "type": "semantic_model.table",
+      "description": null,
+      "children": [
+        {
+          "id": "e1f5020b-ef7c-511c-bfa9-74441222d984",
+          "is_selected": true,
+          "display_name": "Counterparty Key",
+          "type": "semantic_model.column",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "c5f7799b-05d5-5fdf-a072-8d4c5e22fbb0",
+          "is_selected": true,
+          "display_name": "Counterparty ID",
+          "type": "semantic_model.column",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "13d46b6c-f118-598f-8b53-a272308b37fa",
+          "is_selected": true,
+          "display_name": "Legal Name",
+          "type": "semantic_model.column",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "8668faef-8db9-5392-b63f-3f63d285ed9e",
+          "is_selected": true,
+          "display_name": "Internal Type ID",
+          "type": "semantic_model.column",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "f6b852bc-c26e-5797-ad85-d9b804c355a9",
+          "is_selected": true,
+          "display_name": "Internal Type Label",
+          "type": "semantic_model.column",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "71ec0c09-b620-5897-8833-9b8312cf9e26",
+          "is_selected": true,
+          "display_name": "Licence",
+          "type": "semantic_model.column",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "cf152042-82a0-5d05-84e3-32a7fe0797b6",
+          "is_selected": true,
+          "display_name": "Valid From",
+          "type": "semantic_model.column",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "1cf0a278-6bd7-5741-8017-5066d46ae9b5",
+          "is_selected": true,
+          "display_name": "Valid To",
+          "type": "semantic_model.column",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "13d09feb-1dc1-57dd-9be6-edb21018c791",
+          "is_selected": true,
+          "display_name": "Is Current",
+          "type": "semantic_model.column",
+          "description": null,
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "4515903c-fbda-519e-8c64-dfd9153de6c4",
+      "is_selected": true,
+      "display_name": "Date",
+      "type": "semantic_model.table",
+      "description": null,
+      "children": [
+        {
+          "id": "ab6809b4-60c6-58cc-9035-a55320b9c9f7",
+          "is_selected": true,
+          "display_name": "Date Key",
+          "type": "semantic_model.column",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "362ad44c-af1d-519d-86e9-06d37f3a97b8",
+          "is_selected": true,
+          "display_name": "Date",
+          "type": "semantic_model.column",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "44ebb247-8715-5d02-86ad-ced6a1d00de9",
+          "is_selected": true,
+          "display_name": "Year",
+          "type": "semantic_model.column",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "802cabc4-acb8-55ec-961a-de3c8c53718d",
+          "is_selected": true,
+          "display_name": "Quarter Number",
+          "type": "semantic_model.column",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "53222ed3-992d-5700-a139-ab4283108f73",
+          "is_selected": true,
+          "display_name": "Quarter Label",
+          "type": "semantic_model.column",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "4c549f43-c45c-5019-ba4d-51fb8c4740c6",
+          "is_selected": true,
+          "display_name": "Month Number",
+          "type": "semantic_model.column",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "0fac453d-4ac3-5238-9491-f6bca413b5b2",
+          "is_selected": true,
+          "display_name": "Month Name",
+          "type": "semantic_model.column",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "82985549-1a94-589e-b386-4d10b420605a",
+          "is_selected": true,
+          "display_name": "Is Month End",
+          "type": "semantic_model.column",
+          "description": null,
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "7b33ce61-4a4d-56bc-83c0-0111bda38e05",
+      "is_selected": true,
+      "display_name": "IFRC Category",
+      "type": "semantic_model.table",
+      "description": null,
+      "children": [
+        {
+          "id": "fbc890e6-07a3-54fc-bd6d-8fbc7ec309f4",
+          "is_selected": true,
+          "display_name": "Category Key",
+          "type": "semantic_model.column",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "b51a0a6b-ad7c-53c4-93fc-15c1e8f2b498",
+          "is_selected": true,
+          "display_name": "Category ID",
+          "type": "semantic_model.column",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "a15d53e4-b3ff-582c-aca7-2a5784f41e20",
+          "is_selected": true,
+          "display_name": "Category Label",
+          "type": "semantic_model.column",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "7415ad71-6270-5ae3-b98e-b853104e15ee",
+          "is_selected": true,
+          "display_name": "Definition",
+          "type": "semantic_model.column",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "9a10b29b-1dd6-5170-9304-2849cc05dfdc",
+          "is_selected": true,
+          "display_name": "Parent Category ID",
+          "type": "semantic_model.column",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "aadc7248-8980-5cb3-aab7-a3a570d3184d",
+          "is_selected": true,
+          "display_name": "Parent Category Label",
+          "type": "semantic_model.column",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "f9976859-04d6-5926-92bb-3ac39b54b161",
+          "is_selected": true,
+          "display_name": "Is Reportable",
+          "type": "semantic_model.column",
+          "description": null,
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "dd93e501-9d97-5caa-ac26-ed896b466663",
+      "is_selected": true,
+      "display_name": "Return Line",
+      "type": "semantic_model.table",
+      "description": null,
+      "children": [
+        {
+          "id": "0825cca5-acb6-5cb3-946b-187b96f719a1",
+          "is_selected": true,
+          "display_name": "Line ID",
+          "type": "semantic_model.column",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "da3364ed-e42f-5a14-b92a-55125046eb08",
+          "is_selected": true,
+          "display_name": "Submission Key",
+          "type": "semantic_model.column",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "b2b6a943-55c0-549f-b107-76c5596f9741",
+          "is_selected": true,
+          "display_name": "Period Date Key",
+          "type": "semantic_model.column",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "35afd82c-6b67-56d0-a2cc-c43791250c7f",
+          "is_selected": true,
+          "display_name": "Counterparty Key",
+          "type": "semantic_model.column",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "484efeff-71ab-543e-b275-c4cdadd084d3",
+          "is_selected": true,
+          "display_name": "Category Key",
+          "type": "semantic_model.column",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "ba0cd070-7062-5c79-9952-1fe5bc6ecb41",
+          "is_selected": true,
+          "display_name": "Mapping Key",
+          "type": "semantic_model.column",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "10e631f9-428f-5376-b91b-c11a49c62c91",
+          "is_selected": true,
+          "display_name": "Exposure Amount",
+          "type": "semantic_model.column",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "f1d10147-48d8-51bc-9578-c2e7133f6729",
+          "is_selected": true,
+          "display_name": "Currency",
+          "type": "semantic_model.column",
+          "description": null,
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "18e61a25-7429-5309-b66e-f204504ff750",
+      "is_selected": true,
+      "display_name": "Submission",
+      "type": "semantic_model.table",
+      "description": null,
+      "children": [
+        {
+          "id": "cb410019-3377-5191-950e-de1885989392",
+          "is_selected": true,
+          "display_name": "Submission Key",
+          "type": "semantic_model.column",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "dabc7974-4232-553a-8136-47a732daa9b9",
+          "is_selected": true,
+          "display_name": "Submission ID",
+          "type": "semantic_model.column",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "6efca5f2-e921-5a74-95e6-bfeb5f71b29a",
+          "is_selected": true,
+          "display_name": "Return Code",
+          "type": "semantic_model.column",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "49265bb8-085d-541b-8d39-ac40eb393f5a",
+          "is_selected": true,
+          "display_name": "Reporting Entity",
+          "type": "semantic_model.column",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "f468f26d-e25c-5a44-8093-df6cfd68b855",
+          "is_selected": true,
+          "display_name": "Status",
+          "type": "semantic_model.column",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "e0810a05-c855-5947-8bd2-63d4f3d4ab76",
+          "is_selected": true,
+          "display_name": "Submitted Date",
+          "type": "semantic_model.column",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "1027c7f2-e68b-5eb9-be19-7a6f409189af",
+          "is_selected": true,
+          "display_name": "Prepared By",
+          "type": "semantic_model.column",
+          "description": null,
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "d5d44d67-8f67-581f-b689-423e0d5fe6d7",
+      "is_selected": true,
+      "display_name": "_Measures",
+      "type": "semantic_model.table",
+      "description": null,
+      "children": [
+        {
+          "id": "9899a901-041b-55ae-8fc5-6e96d6ad362c",
+          "is_selected": true,
+          "display_name": "Total Exposure",
+          "type": "semantic_model.measure",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "4a897467-2198-5648-8a25-6d04fb96ffeb",
+          "is_selected": true,
+          "display_name": "Counterparty Count",
+          "type": "semantic_model.measure",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "3a06a8f2-e733-5316-ac83-0e2803a051d2",
+          "is_selected": true,
+          "display_name": "Line Count",
+          "type": "semantic_model.measure",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "ae9803f9-9b38-55e4-b5f5-038fa82fd4bc",
+          "is_selected": true,
+          "display_name": "Value",
+          "type": "semantic_model.column",
+          "description": null,
+          "children": []
+        }
+      ]
+    }
+  ]
+}

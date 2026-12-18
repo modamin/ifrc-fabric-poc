@@ -1,0 +1,170 @@
+{
+  "$schema": "https://github.com/Azure/data-api-builder/releases/download/v1.5.56/dab.draft.schema.json",
+  "entities": {
+    "PublishedvocabIfrcCategory": {
+      "source": "vocab.ifrc_category",
+      "permissions": [
+        {
+          "role": "authenticated",
+          "actions": [
+            "read"
+          ]
+        }
+      ],
+      "x-schema": {
+        "fields": {
+          "category_key": {
+            "dbType": "INT",
+            "nullable": true
+          },
+          "category_id": {
+            "dbType": "VARCHAR(MAX)",
+            "nullable": true
+          },
+          "vocab_id": {
+            "dbType": "VARCHAR(MAX)",
+            "nullable": true
+          },
+          "pref_label": {
+            "dbType": "VARCHAR(MAX)",
+            "nullable": true
+          },
+          "definition": {
+            "dbType": "VARCHAR(MAX)",
+            "nullable": true
+          },
+          "parent_category_key": {
+            "dbType": "INT",
+            "nullable": true
+          },
+          "is_reportable": {
+            "dbType": "BIT",
+            "nullable": true
+          }
+        },
+        "constraints": {}
+      },
+      "mappings": {
+        "category_key": "categoryKey",
+        "category_id": "categoryId",
+        "vocab_id": "vocabId",
+        "pref_label": "prefLabel",
+        "parent_category_key": "parentCategoryKey",
+        "is_reportable": "isReportable"
+      }
+    },
+    "PublishedvocabInternalType": {
+      "source": "vocab.internal_type",
+      "permissions": [
+        {
+          "role": "authenticated",
+          "actions": [
+            "read"
+          ]
+        }
+      ],
+      "x-schema": {
+        "fields": {
+          "type_id": {
+            "dbType": "VARCHAR(MAX)",
+            "nullable": true
+          },
+          "vocab_id": {
+            "dbType": "VARCHAR(MAX)",
+            "nullable": true
+          },
+          "type_label": {
+            "dbType": "VARCHAR(MAX)",
+            "nullable": true
+          },
+          "definition": {
+            "dbType": "VARCHAR(MAX)",
+            "nullable": true
+          }
+        },
+        "constraints": {}
+      },
+      "mappings": {
+        "type_id": "typeId",
+        "vocab_id": "vocabId",
+        "type_label": "typeLabel"
+      }
+    },
+    "PublishedvocabMapping": {
+      "source": "vocab.mapping",
+      "permissions": [
+        {
+          "role": "authenticated",
+          "actions": [
+            "read"
+          ]
+        }
+      ],
+      "x-schema": {
+        "fields": {
+          "mapping_key": {
+            "dbType": "INT",
+            "nullable": true
+          },
+          "mapping_id": {
+            "dbType": "VARCHAR(MAX)",
+            "nullable": true
+          },
+          "source_type_id": {
+            "dbType": "VARCHAR(MAX)",
+            "nullable": true
+          },
+          "target_category_key": {
+            "dbType": "INT",
+            "nullable": true
+          },
+          "target_category_id": {
+            "dbType": "VARCHAR(MAX)",
+            "nullable": true
+          },
+          "match_type": {
+            "dbType": "VARCHAR(MAX)",
+            "nullable": true
+          },
+          "condition_field": {
+            "dbType": "VARCHAR(MAX)",
+            "nullable": true
+          },
+          "condition_value": {
+            "dbType": "VARCHAR(MAX)",
+            "nullable": true
+          },
+          "status": {
+            "dbType": "VARCHAR(MAX)",
+            "nullable": true
+          },
+          "approved_by": {
+            "dbType": "VARCHAR(MAX)",
+            "nullable": true
+          },
+          "approved_on": {
+            "dbType": "DATETIME2",
+            "nullable": true
+          },
+          "rationale": {
+            "dbType": "VARCHAR(MAX)",
+            "nullable": true
+          }
+        },
+        "constraints": {}
+      },
+      "mappings": {
+        "mapping_key": "mappingKey",
+        "mapping_id": "mappingId",
+        "source_type_id": "sourceTypeId",
+        "target_category_key": "targetCategoryKey",
+        "target_category_id": "targetCategoryId",
+        "match_type": "matchType",
+        "condition_field": "conditionField",
+        "condition_value": "conditionValue",
+        "approved_by": "approvedBy",
+        "approved_on": "approvedOn"
+      }
+    }
+  }
+}

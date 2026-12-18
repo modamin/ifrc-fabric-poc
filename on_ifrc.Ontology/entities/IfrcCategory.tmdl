@@ -1,0 +1,61 @@
+/// An IFRC counterparty category. B1, B2 and B5 are reportable sub-categories of Category B.
+entity IfrcCategory
+	lineageTag: 899ada7f-7b85-5b55-973a-7e17a8538db3
+	backingTable: IfrcCategory
+	keyProperty: category_key
+
+	property category_key
+		dataType: int64
+		lineageTag: bff3d4ac-9a29-5a7e-9798-926953cf51e2
+
+		backingConfiguration
+			valueColumn: IfrcCategory.category_key
+
+	property category_id
+		dataType: string
+		lineageTag: 135b4676-2936-5e8b-b0eb-da10472f9a69
+
+		backingConfiguration
+			valueColumn: IfrcCategory.category_id
+
+	property vocab_id
+		dataType: string
+		lineageTag: d5e361c8-2a04-5412-9feb-f613cab0f7d9
+
+		backingConfiguration
+			valueColumn: IfrcCategory.vocab_id
+
+	property pref_label
+		dataType: string
+		lineageTag: d06ee5ce-5183-58c5-8704-c5c7bc5a4068
+
+		backingConfiguration
+			valueColumn: IfrcCategory.pref_label
+
+	property definition
+		dataType: string
+		lineageTag: 9a617371-75c5-5185-947f-6f24596a9f07
+
+		backingConfiguration
+			valueColumn: IfrcCategory.definition
+
+	property parent_category_key
+		dataType: int64
+		lineageTag: 9add964b-c1d6-5aec-a23a-80af5ae3ca68
+
+		backingConfiguration
+			valueColumn: IfrcCategory.parent_category_key
+
+	property is_reportable
+		dataType: boolean
+		lineageTag: f26d92dd-a769-51bb-ac7e-7a2df13ce449
+
+		backingConfiguration
+			valueColumn: IfrcCategory.is_reportable
+
+	synonym 'IFRC category'
+
+	synonym 'regulatory category'
+
+	synonym 'reporting category'
+

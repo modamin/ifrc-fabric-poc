@@ -1,0 +1,36 @@
+relationship belongsToVocabulary_join
+	fromColumn: InternalType.vocab_id
+	toColumn: Vocabulary.vocab_id
+
+relationship categoryInVocabulary_join
+	fromColumn: IfrcCategory.vocab_id
+	toColumn: Vocabulary.vocab_id
+
+relationship mapsFrom_join
+	fromColumn: Mapping.source_type_id
+	toColumn: InternalType.type_id
+
+relationship mapsTo_join
+	fromColumn: Mapping.target_category_key
+	toColumn: IfrcCategory.category_key
+
+relationship hasInternalType_join
+	fromColumn: Counterparty.internal_type_id
+	toColumn: InternalType.type_id
+
+relationship reportsOn_join
+	fromColumn: ReturnLine.counterparty_key
+	toColumn: Counterparty.counterparty_key
+
+relationship reportedUnder_join
+	fromColumn: ReturnLine.category_key
+	toColumn: IfrcCategory.category_key
+
+relationship basedOn_join
+	fromColumn: ReturnLine.mapping_key
+	toColumn: Mapping.mapping_key
+
+relationship filedIn_join
+	fromColumn: ReturnLine.submission_key
+	toColumn: Submission.submission_key
+
